@@ -9,7 +9,7 @@ Site de Maxime, tatoueur en Suisse romande. Pages statiques, sans framework ni �
 | `index.html` | Accueil : le nom qui sort du flou sur le fond animé, manifeste, quatre pièces portées, les flashs de la saison, du carnet à la peau en quatre temps, le studio |
 | `flashs.html` | Onglets « Disponibles » (chaque dessin en grand avec ses mesures, ordre tiré au sort) et « Déjà tatoués » (le dessin se retourne sur la peau), réserver (plus de saisons passées) |
 | `tatouages.html` | Quatre dessins de Maxime, posés sans cadre sur la gravure ; on en choisit un et seul ce thème s'affiche : croquis et peau, films, autres pièces, visionneuse plein écran |
-| `processus.html` | Le chemin d'un seul dessin : un cadre montre les quatre temps (carnet, encre, séance, après) et, pour chacun, des films, des croquis et les mots de Maxime |
+| `processus.html` | Le chemin d'un seul dessin : un cadre montre les quatre temps (carnet, encre, séance, après) et, pour chacun, des films, des croquis |
 | `rendez-vous.html` | Écrire, le message déjà écrit sur une carte où l'on choisit les mots soulignés (prêt pour l'e-mail ou Instagram), déroulement, studio, soins, questions |
 | `404.html` | Page introuvable (chemins depuis la racine : `<base href="/">`) |
 
