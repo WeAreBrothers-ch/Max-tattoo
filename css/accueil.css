@@ -32,6 +32,7 @@
 .ouverture-devise {
   max-width: 12.5em;
   font-style: italic;
+  text-wrap: balance;
   font-size: clamp(1.5rem, 6.8vw, 2.5rem);
   line-height: 1.12;
   -webkit-hyphens: manual;
