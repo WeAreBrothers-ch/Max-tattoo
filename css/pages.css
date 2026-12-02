@@ -115,42 +115,86 @@
   }
 }
 
-/* Rendez-vous : les canaux en très grand. */
+/*
+ * Rendez-vous : les trois canaux sont des cartes à choisir (WhatsApp,
+ * Instagram, e-mail). Celle qui est choisie passe au blanc, avec un losange
+ * rouge ; le formulaire plus bas s'adapte (js/composeur.js).
+ */
+.canaux-consigne {
+  margin: 1rem 0 1.25rem;
+  color: var(--blanc-doux);
+  font-size: 1.125rem;
+}
+
 .canaux {
-  border-top: 1px solid var(--filet);
+  display: grid;
+  gap: 0.75rem;
 }
 
 .canal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 0 1.2rem;
-  border-bottom: 1px solid var(--filet);
-  font-size: clamp(2.5rem, 11vw, 8rem);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: 7rem;
+  padding: 1.25rem 3rem 1.25rem 1.25rem;
+  border: 1px solid var(--filet);
+  background: rgb(0 0 0 / 0.45);
   line-height: 1;
-  letter-spacing: -0.015em;
+  transition: border-color 400ms var(--ease), background-color 400ms var(--ease);
 }
 
-.canal:active {
-  opacity: 0.55;
+.canal-nom {
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  letter-spacing: -0.015em;
 }
 
 .canal-detail {
   display: block;
-  margin-top: 0.4rem;
   letter-spacing: 0.08em;
   color: var(--blanc-doux);
 }
 
-.canal-fleche {
-  font-size: 0.7em;
-  transition: transform 600ms var(--ease);
+.canal-coche {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--blanc-doux);
+  rotate: 45deg;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+
+.canal[aria-pressed="true"] {
+  border-color: var(--blanc);
+  background: rgb(244 241 235 / 0.08);
+}
+
+.canal[aria-pressed="true"] .canal-coche {
+  border-color: var(--sang-vif);
+  background: var(--sang-vif);
+}
+
+.canal:active {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .canaux {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .canal {
+    min-height: 10rem;
+    padding: 1.75rem 3.5rem 1.5rem 1.5rem;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .canal:hover .canal-fleche {
-    transform: translateX(-0.25em) rotate(-45deg);
+  .canal:hover {
+    border-color: var(--blanc);
   }
 }
 

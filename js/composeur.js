@@ -1,18 +1,43 @@
 /**
- * Rendez-vous : un formulaire classique (prénom, demande, idée, emplacement,
- * taille, jours, message libre) qui rédige le message. Trois boutons d'envoi
- * au choix : WhatsApp (https://wa.me/<numéro>?text=…, texte déjà écrit),
- * e-mail (mailto: objet et texte déjà écrits) et Instagram (le message est
- * copié, puis la messagerie du compte s'ouvre : Instagram ne prend pas de
- * texte dans un lien).
+ * Rendez-vous : on choisit d'abord le canal (WhatsApp, Instagram, e-mail), soit
+ * dans les trois grandes cartes du haut, soit dans la barre d'envoi : les deux
+ * restent synchronisées. Le canal change le formulaire (l'e-mail demande une
+ * adresse de réponse, Instagram un compte), l'aperçu du message, le texte du
+ * bouton et ce qui s'ouvre à l'envoi :
+ *   - WhatsApp : https://wa.me/<numéro>?text=… (texte déjà écrit) ;
+ *   - e-mail : mailto: avec objet et texte déjà écrits ;
+ *   - Instagram : le message est copié, puis la messagerie du compte s'ouvre
+ *     (Instagram ne prend pas de texte dans un lien).
  * « Autre endroit… » et « Autre taille… » font apparaître une ligne libre ;
  * choisir un projet personnel ouvre le champ de l'idée.
  * Arrivée depuis la page Flashs (?flash=dague-et-roses) : ce flash est déjà
- * choisi. Le numéro est celui du lien « WhatsApp » de la page, une fois
- * complété (voir le README) ; sans lui, WhatsApp propose de choisir le contact.
- * Sans script, le formulaire reste caché et la liste de ce qu'il faut écrire
+ * choisi. Les coordonnées sont celles des liens de la page, une fois
+ * complétés (voir le README). Sans script, le formulaire reste caché, les
+ * trois cartes restent de simples liens et la liste de ce qu'il faut écrire
  * le remplace.
  */
+
+const CANAUX = {
+  whatsapp: {
+    nom: "WhatsApp",
+    libelle: "Envoyer sur WhatsApp",
+    note: "WhatsApp s'ouvre avec le message déjà écrit\u00a0: il ne reste qu'à l'envoyer.",
+    chapeau: "Remplissez le formulaire\u00a0: le message part sur WhatsApp, déjà rédigé. Une photo de l'emplacement aide.",
+  },
+  instagram: {
+    nom: "Instagram",
+    libelle: "Envoyer sur Instagram",
+    note: "Le message est copié et la conversation s'ouvre\u00a0: il suffit de le coller et d'envoyer.",
+    chapeau: "Remplissez le formulaire\u00a0: le message est copié, vous le collez dans la conversation Instagram.",
+  },
+  "e-mail": {
+    nom: "E-mail",
+    libelle: "Envoyer par e-mail",
+    note: "Votre messagerie s'ouvre avec le message déjà écrit\u00a0: il ne reste qu'à l'envoyer.",
+    chapeau: "Remplissez le formulaire\u00a0: l'e-mail est déjà rédigé, avec votre adresse pour la réponse.",
+  },
+};
+
 
 const ESPACE = " ";
 const AUTRE = "__autre";
@@ -31,6 +56,11 @@ export function initComposeur() {
 
   form.hidden = false;
   document.querySelector("[data-message-liste]")?.setAttribute("hidden", "");
+  const apercu = document.querySelector("[data-apercu]");
+  if (apercu instanceof HTMLElement) {
+    apercu.hidden = false;
+  }
+  let canal = "whatsapp";
 
   const demande = new URLSearchParams(window.location.search).get("flash");
   const choisi = Array.from(objet.options).findIndex((option) => option.dataset.cle === demande);
@@ -57,8 +87,69 @@ export function initComposeur() {
     }
   }
 
+  /** Le canal choisi : cartes du haut, barre d'envoi, champs, libellé et aperçu. */
+  function choisir(nouveau) {
+    if (!(nouveau in CANAUX)) {
+      return;
+    }
+    canal = nouveau;
+    const infos = CANAUX[canal];
+    document.querySelectorAll("[data-canal]").forEach((element) => {
+      element.setAttribute("aria-pressed", String(element.getAttribute("data-canal") === canal));
+    });
+    form.querySelectorAll("[data-si-canal]").forEach((champ) => {
+      const actif = champ.getAttribute("data-si-canal") === canal;
+      champ.toggleAttribute("hidden", !actif);
+      const saisie = champ.querySelector("input");
+      if (saisie instanceof HTMLInputElement) {
+        saisie.required = actif && canal === "e-mail";
+      }
+    });
+    const libelle = form.querySelector("[data-envoi-libelle]");
+    if (libelle) {
+      libelle.textContent = infos.libelle;
+    }
+    const note = form.querySelector("[data-envoi-note]");
+    if (note) {
+      note.textContent = infos.note;
+    }
+    const chapeau = document.querySelector("[data-chapeau]");
+    if (chapeau) {
+      chapeau.textContent = infos.chapeau;
+    }
+    const nomCanal = document.querySelector("[data-apercu-canal]");
+    if (nomCanal) {
+      nomCanal.textContent = infos.nom;
+    }
+    actualiserApercu();
+  }
+
+  function actualiserApercu() {
+    const texte = document.querySelector("[data-apercu-texte]");
+    const objet = document.querySelector("[data-apercu-objet]");
+    if (texte) {
+      texte.textContent = composer(form, canal);
+    }
+    if (objet instanceof HTMLElement) {
+      objet.hidden = canal !== "e-mail";
+      objet.textContent = `Objet\u00a0: ${objetMessage(form)}`;
+    }
+  }
+
+  document.querySelectorAll("[data-canal]").forEach((element) => {
+    element.addEventListener("click", (event) => {
+      event.preventDefault();
+      choisir(element.getAttribute("data-canal") ?? "");
+      if (element.closest("[data-canaux]")) {
+        document.getElementById("message")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+  form.addEventListener("input", actualiserApercu);
+
   form.addEventListener("change", (event) => {
     mettreAJour();
+    actualiserApercu();
     const cible = event.target;
     if (!(cible instanceof HTMLSelectElement)) {
       return;
@@ -80,8 +171,7 @@ export function initComposeur() {
     if (!form.reportValidity()) {
       return;
     }
-    const canal = event instanceof SubmitEvent && event.submitter instanceof HTMLButtonElement ? event.submitter.value : "whatsapp";
-    const message = composer(form);
+    const message = composer(form, canal);
     if (canal === "instagram") {
       const copie = await copier(message);
       if (note) {
@@ -90,17 +180,19 @@ export function initComposeur() {
           : "Copiez votre message ci-dessus, puis collez-le dans la conversation Instagram.";
       }
     }
-    ouvrir(lienCanal(canal, message));
+    ouvrir(lienCanal(canal, message, objetMessage(form)));
   });
 
   mettreAJour();
+  choisir("whatsapp");
 }
 
 /**
  * @param {HTMLFormElement} form
+ * @param {string} canal
  * @returns {string} le message prêt à envoyer
  */
-function composer(form) {
+function composer(form, canal) {
   const donnees = new FormData(form);
   const valeur = (nom) => {
     const choix = String(donnees.get(nom) || "");
@@ -120,8 +212,16 @@ function composer(form) {
   if (mot) {
     lignes.push(fin(mot));
   }
+  const courriel = String(donnees.get("courriel") || "").trim();
+  const pseudo = String(donnees.get("pseudo") || "").trim();
   lignes.push(jours.length === 0 ? `Mes disponibilités${ESPACE}: à préciser.` : `Je suis disponible ${enumerer(jours)}.`);
-  return `Bonjour Maxime,\n\n${lignes.join("\n")}\n\nMerci, à bientôt.\n${prenom}`;
+  if (canal === "e-mail" && courriel) {
+    lignes.push(`Vous pouvez me répondre à${ESPACE}: ${courriel}.`);
+  }
+  if (canal === "instagram" && pseudo) {
+    lignes.push(`Mon compte Instagram${ESPACE}: ${pseudo.startsWith("@") ? pseudo : `@${pseudo}`}.`);
+  }
+  return `Bonjour Maxime,\n\n${lignes.join("\n")}\n\nMerci, à bientôt.\n${prenom}`.trim();
 }
 
 /**
@@ -143,16 +243,27 @@ function enumerer(mots) {
 }
 
 /**
+ * @param {HTMLFormElement} form
+ * @returns {string} l'objet de l'e-mail
+ */
+function objetMessage(form) {
+  const option = form.querySelector("[data-objet]")?.selectedOptions[0];
+  const flash = option?.dataset.flash;
+  return flash ? `Demande de rendez-vous — ${flash}` : "Demande de rendez-vous — projet personnel";
+}
+
+/**
  * @param {string} canal whatsapp, instagram ou e-mail
  * @param {string} message
+ * @param {string} objet
  * @returns {string} le lien du canal choisi, avec les coordonnées des liens de la page une fois complétés
  */
-function lienCanal(canal, message) {
+function lienCanal(canal, message, objet) {
   if (canal === "e-mail") {
     const lien = document.querySelector('a[data-a-completer="e-mail"]');
     const adresse = lien instanceof HTMLAnchorElement ? (lien.getAttribute("href") ?? "").replace(/^mailto:/, "").split("?")[0] : "";
     const destinataire = adresse && adresse !== "#" ? adresse : "";
-    return `mailto:${destinataire}?subject=${encodeURIComponent("Demande de rendez-vous")}&body=${encodeURIComponent(message)}`;
+    return `mailto:${destinataire}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(message)}`;
   }
   if (canal === "instagram") {
     const lien = document.querySelector('a[data-a-completer="instagram"]');
