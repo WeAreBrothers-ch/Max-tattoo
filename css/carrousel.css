@@ -52,8 +52,9 @@
 }
 
 @media (min-width: 1024px) {
+  /* Trois cartes et demie : la suivante dépasse, on voit qu'on peut tirer. */
   .carrousel {
-    --carte: calc((100% - 3 * var(--gap)) / 4);
+    --carte: calc((100% - 3 * var(--gap)) / 3.5);
   }
 
   .carrousel--grand {
@@ -118,5 +119,22 @@
   .carrousel-fleche:not(:disabled):hover {
     background: var(--blanc);
     color: var(--noir, #000);
+  }
+}
+
+/* À la souris : la main ouverte, puis fermée pendant qu'on tire ; le calage attend le relâchement. */
+@media (hover: hover) and (pointer: fine) {
+  .carrousel {
+    cursor: grab;
+  }
+
+  .carrousel.est-tire {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .carrousel.est-tire * {
+    pointer-events: none;
   }
 }

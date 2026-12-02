@@ -33,12 +33,10 @@ export function initCarrousels() {
       commandes.hidden = rangee.scrollWidth <= rangee.clientWidth + 4;
       const liste = cartes();
       const bord = rangee.getBoundingClientRect().left + (Number.parseFloat(getComputedStyle(rangee).paddingLeft) || 0);
-      let courante = 0;
-      liste.forEach((carte, i) => {
-        if (carte.getBoundingClientRect().left - bord < liste[courante].getBoundingClientRect().left - bord && carte.getBoundingClientRect().left - bord >= -4) {
-          courante = i;
-        }
-      });
+      let courante = liste.findIndex((carte) => carte.getBoundingClientRect().left - bord > -carte.getBoundingClientRect().width / 2);
+      if (courante < 0) {
+        courante = liste.length - 1;
+      }
       const fin = rangee.scrollLeft + rangee.clientWidth >= rangee.scrollWidth - 4;
       if (fin) {
         courante = liste.length - 1;
@@ -56,6 +54,42 @@ export function initCarrousels() {
       const pas = (cartes()[0]?.getBoundingClientRect().width ?? rangee.clientWidth) + 16;
       rangee.scrollBy({ left: Number(bouton.dataset.sens) * pas, behavior: "smooth" });
     });
+
+    // À la souris, on attrape la rangée et on la tire (au doigt, le défilement natif suffit).
+    let depart = null;
+    let tire = false;
+    rangee.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) {
+        return;
+      }
+      depart = { x: event.clientX, gauche: rangee.scrollLeft };
+      tire = false;
+    });
+    window.addEventListener("pointermove", (event) => {
+      if (!depart) {
+        return;
+      }
+      const dx = event.clientX - depart.x;
+      if (!tire && Math.abs(dx) > 6) {
+        tire = true;
+        rangee.classList.add("est-tire");
+      }
+      if (tire) {
+        rangee.scrollLeft = depart.gauche - dx;
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      if (!depart) {
+        return;
+      }
+      depart = null;
+      if (tire) {
+        // Le relâchement ne doit pas ouvrir l'image sous la souris.
+        rangee.addEventListener("click", (event) => event.stopPropagation(), { capture: true, once: true });
+        window.setTimeout(() => rangee.classList.remove("est-tire"), 0);
+      }
+    });
+    rangee.addEventListener("dragstart", (event) => event.preventDefault());
 
     rangee.addEventListener("scroll", () => window.requestAnimationFrame(mettreAJour), { passive: true });
     window.addEventListener("resize", mettreAJour);
