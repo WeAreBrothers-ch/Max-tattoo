@@ -38,6 +38,10 @@
   hyphens: manual;
 }
 
+.ouverture-action {
+  margin-top: 1.5rem;
+}
+
 .ouverture-nom {
   /* « Maxime » mesure 3,21 em : le mot occupe toute la largeur. */
   font-size: 28vw;
@@ -115,6 +119,11 @@
     grid-column: 8 / -1;
     justify-self: end;
     text-align: right;
+  }
+
+  .ouverture-action {
+    grid-column: 8 / -1;
+    justify-self: end;
   }
 }
 

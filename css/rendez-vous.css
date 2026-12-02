@@ -150,6 +150,29 @@
   }
 }
 
+.formulaire-envoi {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulaire-envoi legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  color: var(--blanc-doux);
+}
+
+.envoi-choix {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .envoi-choix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .formulaire-note {
   margin-top: 1rem;
   font-size: 1rem;

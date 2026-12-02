@@ -11,6 +11,7 @@ import { initVisionneuse } from "./visionneuse.js";
 import { initRevele } from "./revele.js";
 import { initVideos } from "./video.js";
 import { initMusique } from "./musique.js";
+import { initCarrousels } from "./carrousel.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initMelange();
@@ -26,4 +27,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initRevele();
   initVideos();
   initMusique();
+  initCarrousels();
 });

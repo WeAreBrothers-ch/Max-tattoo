@@ -1,7 +1,10 @@
 /**
  * Rendez-vous : un formulaire classique (prénom, demande, idée, emplacement,
- * taille, jours, message libre) qui rédige le message et ouvre WhatsApp avec
- * le texte déjà écrit (https://wa.me/<numéro>?text=…).
+ * taille, jours, message libre) qui rédige le message. Trois boutons d'envoi
+ * au choix : WhatsApp (https://wa.me/<numéro>?text=…, texte déjà écrit),
+ * e-mail (mailto: objet et texte déjà écrits) et Instagram (le message est
+ * copié, puis la messagerie du compte s'ouvre : Instagram ne prend pas de
+ * texte dans un lien).
  * « Autre endroit… » et « Autre taille… » font apparaître une ligne libre ;
  * choisir un projet personnel ouvre le champ de l'idée.
  * Arrivée depuis la page Flashs (?flash=dague-et-roses) : ce flash est déjà
@@ -70,15 +73,24 @@ export function initComposeur() {
     }
   });
 
-  form.addEventListener("submit", (event) => {
+  const note = form.querySelector("[data-envoi-note]");
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) {
       return;
     }
-    const lien = lienWhatsApp(composer(form));
-    if (!window.open(lien, "_blank", "noopener")) {
-      window.location.assign(lien);
+    const canal = event instanceof SubmitEvent && event.submitter instanceof HTMLButtonElement ? event.submitter.value : "whatsapp";
+    const message = composer(form);
+    if (canal === "instagram") {
+      const copie = await copier(message);
+      if (note) {
+        note.textContent = copie
+          ? "Message copié\u00a0: collez-le dans la conversation Instagram qui vient de s'ouvrir."
+          : "Copiez votre message ci-dessus, puis collez-le dans la conversation Instagram.";
+      }
     }
+    ouvrir(lienCanal(canal, message));
   });
 
   mettreAJour();
@@ -131,11 +143,47 @@ function enumerer(mots) {
 }
 
 /**
+ * @param {string} canal whatsapp, instagram ou e-mail
  * @param {string} message
- * @returns {string} le lien WhatsApp, avec le numéro du lien « WhatsApp » de la page s'il est complété
+ * @returns {string} le lien du canal choisi, avec les coordonnées des liens de la page une fois complétés
  */
-function lienWhatsApp(message) {
+function lienCanal(canal, message) {
+  if (canal === "e-mail") {
+    const lien = document.querySelector('a[data-a-completer="e-mail"]');
+    const adresse = lien instanceof HTMLAnchorElement ? (lien.getAttribute("href") ?? "").replace(/^mailto:/, "").split("?")[0] : "";
+    const destinataire = adresse && adresse !== "#" ? adresse : "";
+    return `mailto:${destinataire}?subject=${encodeURIComponent("Demande de rendez-vous")}&body=${encodeURIComponent(message)}`;
+  }
+  if (canal === "instagram") {
+    const lien = document.querySelector('a[data-a-completer="instagram"]');
+    const href = lien instanceof HTMLAnchorElement ? (lien.getAttribute("href") ?? "") : "";
+    return href && href !== "#" ? href : "https://www.instagram.com/";
+  }
   const lien = document.querySelector('a[data-a-completer="whatsapp"]');
   const numero = lien instanceof HTMLAnchorElement ? (lien.href.match(/wa\.me\/(\d+)/)?.[1] ?? "") : "";
   return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * @param {string} lien
+ */
+function ouvrir(lien) {
+  if (lien.startsWith("mailto:")) {
+    window.location.assign(lien);
+  } else if (!window.open(lien, "_blank", "noopener")) {
+    window.location.assign(lien);
+  }
+}
+
+/**
+ * @param {string} texte
+ * @returns {Promise<boolean>} vrai si le texte est dans le presse-papiers
+ */
+async function copier(texte) {
+  try {
+    await navigator.clipboard.writeText(texte);
+    return true;
+  } catch {
+    return false;
+  }
 }

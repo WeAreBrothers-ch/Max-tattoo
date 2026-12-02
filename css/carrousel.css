@@ -1,0 +1,122 @@
+/*
+ * Carrousels : les pièces portées, les flashs et les tatouages se parcourent
+ * en glissant (au doigt, à la molette ou aux flèches), sans avoir à ouvrir
+ * chaque image. Le clic ouvre toujours la visionneuse. Sans script, la
+ * rangée défile quand même (scroll-snap, CSS seul).
+ * La classe .carrousel remplace la grille de la rangée ; --carte règle la
+ * largeur d'une carte.
+ */
+.carrousel {
+  --carte: 62%;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--gap);
+  margin-inline: calc(var(--gouttiere) * -1);
+  padding-inline: var(--gouttiere);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gouttiere);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  align-items: start;
+}
+
+.carrousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carrousel > * {
+  flex: 0 0 var(--carte);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.carrousel--grand {
+  --carte: 86%;
+  gap: 2.5rem;
+}
+
+.carrousel--grand > * {
+  align-self: start;
+}
+
+@media (min-width: 768px) {
+  .carrousel {
+    --carte: calc((100% - 2 * var(--gap)) / 3);
+  }
+
+  .carrousel--grand {
+    --carte: 70%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carrousel {
+    --carte: calc((100% - 3 * var(--gap)) / 4);
+  }
+
+  .carrousel--grand {
+    --carte: calc((100% - var(--gap) * 2) / 2);
+  }
+
+  .carrousel .planche-grande {
+    display: block;
+  }
+
+  /* La rangée tient dans la page : plus besoin de déborder dans la gouttière. */
+  .carrousel {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+/* Flèches et repère de position (script) : posés sous la rangée. */
+.carrousel-commandes[hidden] {
+  display: none;
+}
+
+.carrousel-commandes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  color: var(--blanc-doux);
+}
+
+.carrousel-compte {
+  font-variant-numeric: tabular-nums;
+}
+
+.carrousel-fleches {
+  display: none;
+  gap: 0.5rem;
+}
+
+.carrousel-fleche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--filet);
+  color: var(--blanc);
+  transition: opacity 300ms var(--ease);
+}
+
+.carrousel-fleche:disabled {
+  opacity: 0.3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carrousel-fleches {
+    display: flex;
+  }
+
+  .carrousel-fleche:not(:disabled):hover {
+    background: var(--blanc);
+    color: var(--noir, #000);
+  }
+}

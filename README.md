@@ -7,7 +7,7 @@ Site de Maxime, tatoueur en Suisse romande. Pages statiques, sans framework ni �
 | Fichier | Contenu |
 | --- | --- |
 | `index.html` | Accueil : le nom qui sort du flou sur le fond animé, manifeste, quatre pièces portées, les flashs de la saison, du carnet à la peau en quatre temps, le studio |
-| `flashs.html` | Onglets « Disponibles » (chaque dessin en grand avec ses mesures, ordre tiré au sort) et « Déjà tatoués » (le dessin se retourne sur la peau), saisons passées, réserver |
+| `flashs.html` | Onglets « Disponibles » (chaque dessin en grand avec ses mesures, ordre tiré au sort) et « Déjà tatoués » (le dessin se retourne sur la peau), réserver (plus de saisons passées) |
 | `tatouages.html` | Quatre dessins de Maxime, posés sans cadre sur la gravure ; on en choisit un et seul ce thème s'affiche : croquis et peau, films, autres pièces, visionneuse plein écran |
 | `processus.html` | Le chemin d'un seul dessin : un cadre montre les quatre temps (carnet, encre, séance, après) et, pour chacun, des films, des croquis et les mots de Maxime |
 | `rendez-vous.html` | Écrire, le message déjà écrit sur une carte où l'on choisit les mots soulignés (prêt pour l'e-mail ou Instagram), déroulement, studio, soins, questions |
@@ -32,7 +32,7 @@ Chaque disposition est d'abord pensée pour le pouce, puis élargie ; rien n'est
 - **Tatouages** : un thème à la fois (`js/themes.js`) ; l'adresse garde le thème (`tatouages.html#cranes`), le « retour » ramène au précédent puis aux quatre dessins. Les quatre emblèmes restent en onglets collés sous la barre, sur un noir plein qui passe sous son fondu : aucun jour entre les deux. Les deux parties des Flashs se choisissent dans une liste fine façon table des matières (chiffre rouge, nom, nombre de dessins, losange rouge sur celle qui est ouverte), sans rien de collé ni d'encadré.
 - **Processus** : un cadre unique (`js/processus.js`) ; on touche un temps, on glisse l'image, on touche les flèches posées sur l'image ou les touches ← →, la nouvelle se découvre de bas en haut ; seule la documentation de ce temps s'affiche (`processus.html#encre`).
 - **Flashs** : onglets « Disponibles » / « Déjà tatoués » (`js/onglets.js`) ; un dessin tatoué se retourne sur la pièce portée (`js/retourne.js`). « Réserver ce dessin » ouvre le formulaire avec ce flash déjà choisi (`rendez-vous.html?flash=dague-et-roses#ecrire`).
-- **Rendez-vous** (en-tête sobre comme les autres pages, sans dessin sur le côté) : un formulaire classique (`js/composeur.js`) — prénom, demande (flash ou projet personnel), idée, emplacement, taille, jours de disponibilité, message libre. « Envoyer sur WhatsApp » rédige le message et ouvre WhatsApp avec le texte déjà écrit. Le studio : portrait sous plein cintre, réduit (trois colonnes sur ordinateur, deux tiers de la largeur au téléphone).
+- **Rendez-vous** (en-tête sobre comme les autres pages, sans dessin sur le côté) : un formulaire classique (`js/composeur.js`) — prénom, demande (flash ou projet personnel), idée, emplacement, taille, jours de disponibilité, message libre. Trois boutons d'envoi au choix, sous le formulaire : WhatsApp (texte déjà écrit dans le lien), Instagram (le message est copié puis la messagerie s'ouvre) et e-mail (objet et texte déjà écrits). Le studio : portrait sous plein cintre, réduit (trois colonnes sur ordinateur, deux tiers de la largeur au téléphone).
 - **Visionneuse** : l'œuvre grandit depuis sa vignette ; on glisse de l'une à l'autre, on la tire vers le bas pour la reposer, et elle retourne à sa place.
 - **Retour du téléphone** : le bouton ou le geste « retour » referme le menu ou la visionneuse au lieu de quitter la page.
 - **Animations** : courtes sur téléphone (on y fait défiler vite), aucune ne fait attendre le pouce. D'une page à l'autre, la barre du haut ne bouge pas. Zones tactiles de 44 px, marges de sécurité (encoche).
@@ -136,3 +136,10 @@ puis ouvrir `http://localhost:8000/`.
 - **Instagram et e-mail de Maxime** : les liens sont marqués `data-a-completer="instagram"` et `data-a-completer="e-mail"` (menu, pied de page, page Rendez-vous). Remplacer leur `href="#"` par l'adresse du compte et par `mailto:…`. Le bouton « Envoyer par e-mail » du message préparé reprend cette adresse tout seul ; tant qu'elle manque, la messagerie s'ouvre sans destinataire.
 - **Adresse du site** : une fois le domaine connu, passer `og:image` en adresse absolue (`https://…/assets/img/partage.jpg`) pour les aperçus de partage.
 - Contenus à relire avec Maxime : notes de la page Processus (écrites dans sa voix), tailles et emplacements des flashs, saisons passées, date de mise à jour du catalogue.
+
+## Carrousels et vidéo
+
+- **Carrousels** (`css/carrousel.css`, `js/carrousel.js`) : pièces portées et flashs de l'accueil, flashs disponibles et déjà tatoués, pièces de chaque thème de Tatouages. On fait défiler sans cliquer (scroll-snap) ; le clic ouvre la visionneuse. Pour qu'une rangée en soit un : classes `carrousel` et attribut `data-carrousel`.
+- **Date des flashs tatoués** : mention « Tatoué · 2026 » sous chaque flash tatoué (à corriger par la vraie date).
+- **Vidéo du processus** : déposer `assets/video/processus-maxime.mp4` et `processus-maxime.jpg`, puis retirer l'attribut `hidden` du bloc `data-video-processus` dans `processus.html` (le style du bloc reste à ajuster).
+- **Crédit photo** : « Photos : Nella Stücker » dans le pied de page.
