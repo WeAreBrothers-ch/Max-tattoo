@@ -86,11 +86,11 @@
     <section class="section contenu voile" id="ecrire" aria-labelledby="titre-ecrire">
       <div class="section-filet cap"><span>I</span><span>Écrire</span></div>
       <h2 class="masque" id="titre-ecrire">Écrire à Maxime</h2>
-      <p class="canaux-consigne" data-canaux-consigne>Choisissez comment écrire à Maxime&nbsp;: le formulaire plus bas s'adapte.</p>
+      <p class="canaux-consigne" data-canaux-consigne>Comment voulez-vous écrire à Maxime&nbsp;?</p>
       <ul class="canaux" data-canaux>
-        <li><a class="canal" href="#" data-a-completer="whatsapp" data-canal="whatsapp"><span class="canal-nom">WhatsApp</span><span class="canal-detail cap">Message direct</span><span class="canal-coche" aria-hidden="true"></span></a></li>
-        <li><a class="canal" href="#" data-a-completer="instagram" data-canal="instagram"><span class="canal-nom">Instagram</span><span class="canal-detail cap">Message privé</span><span class="canal-coche" aria-hidden="true"></span></a></li>
-        <li><a class="canal" href="#" data-a-completer="e-mail" data-canal="e-mail"><span class="canal-nom">E-mail</span><span class="canal-detail cap">Message écrit</span><span class="canal-coche" aria-hidden="true"></span></a></li>
+        <li><a class="canal" href="#" data-a-completer="whatsapp" data-canal="whatsapp"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9.2 9.3c.3 2.2 2.5 4.4 4.7 4.7l1-1.1-1.6-.9-.7.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.7-.9-1.6-1.2.9z"/></svg><span class="canal-nom">WhatsApp</span></a></li>
+        <li><a class="canal" href="#" data-a-completer="instagram" data-canal="instagram"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".7"/></svg><span class="canal-nom">Instagram</span></a></li>
+        <li><a class="canal" href="#" data-a-completer="e-mail" data-canal="e-mail"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="M4 7l8 6.2L20 7"/></svg><span class="canal-nom">E-mail</span></a></li>
       </ul>
     </section>
 
@@ -180,9 +180,9 @@
         <div class="formulaire-envoi">
           <div class="envoi-choix" role="group" aria-label="Envoyer par">
             <span class="envoi-label cap">Envoyer par</span>
-            <button class="envoi-option cap" type="button" data-canal="whatsapp" aria-pressed="true">WhatsApp</button>
-            <button class="envoi-option cap" type="button" data-canal="instagram" aria-pressed="false">Instagram</button>
-            <button class="envoi-option cap" type="button" data-canal="e-mail" aria-pressed="false">E-mail</button>
+            <button class="envoi-option canal-puce" type="button" data-canal="whatsapp" aria-pressed="true"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9.2 9.3c.3 2.2 2.5 4.4 4.7 4.7l1-1.1-1.6-.9-.7.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.7-.9-1.6-1.2.9z"/></svg><span>WhatsApp</span></button>
+            <button class="envoi-option canal-puce" type="button" data-canal="instagram" aria-pressed="false"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".7"/></svg><span>Instagram</span></button>
+            <button class="envoi-option canal-puce" type="button" data-canal="e-mail" aria-pressed="false"><svg class="canal-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1"/><path d="M4 7l8 6.2L20 7"/></svg><span>E-mail</span></button>
           </div>
           <button class="bouton bouton--plein bouton--large cap envoi-bouton" type="submit"><span data-envoi-libelle>Envoyer sur WhatsApp</span><span class="fleche" aria-hidden="true">→</span></button>
           <p class="formulaire-note" data-envoi-note>WhatsApp s'ouvre avec le message déjà écrit&nbsp;: il ne reste qu'à l'envoyer.</p>

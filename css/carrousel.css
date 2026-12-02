@@ -33,8 +33,24 @@
 }
 
 .carrousel--grand {
-  --carte: 86%;
-  gap: 2.5rem;
+  --carte: 72%;
+  gap: 1.5rem;
+}
+
+/* Les flashs : des cartes de taille raisonnable, l'image à la largeur de la carte. */
+.carrousel--grand .planche-grande .cadre {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.carrousel--grand .planche-grande .planche-titre {
+  margin-top: 1.25rem;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+}
+
+.carrousel--grand .planche-grande-pensee {
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .carrousel--grand > * {
@@ -47,7 +63,7 @@
   }
 
   .carrousel--grand {
-    --carte: 70%;
+    --carte: calc((100% - var(--gap)) / 2.4);
   }
 }
 
@@ -58,7 +74,7 @@
   }
 
   .carrousel--grand {
-    --carte: calc((100% - var(--gap) * 2) / 2);
+    --carte: calc((100% - 2 * var(--gap)) / 3.4);
   }
 
   .carrousel .planche-grande {

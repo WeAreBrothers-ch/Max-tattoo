@@ -126,38 +126,51 @@
   padding-top: calc(var(--sous-barre) + 0.25rem);
   border-bottom: 1px solid var(--filet);
   background: var(--noir);
+  counter-reset: theme;
 }
 
+/* Les emblèmes ouvrent déjà les thèmes ; la navigation reste de simples mots. */
 .onglet-theme {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 4.75rem;
-  padding: 0.35rem 0.2rem 0.85rem;
-  opacity: 0.45;
-  transition: opacity 400ms var(--ease);
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.2rem 0.75rem;
+  color: var(--blanc-doux);
+  font-size: 1.0625rem;
+  line-height: 1;
+  counter-increment: theme;
+  transition: color 400ms var(--ease);
 }
 
 .onglet-theme img {
-  width: auto;
-  height: 2.4rem;
+  display: none;
+}
+
+.onglet-theme::before {
+  content: counter(theme, upper-roman);
+  color: var(--sang-vif);
+  font-family: var(--font-capitales);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
 }
 
 .onglet-theme::after {
   content: "";
   position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: 0.35rem;
-  border-top: 1px solid var(--sang-vif);
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  border-top: 2px solid var(--blanc);
   transform: scaleX(0);
-  transition: transform 600ms var(--ease);
+  transition: transform 500ms var(--ease);
 }
 
 .onglet-theme[aria-current="true"] {
-  opacity: 1;
+  color: var(--blanc);
 }
 
 .onglet-theme[aria-current="true"]::after {
@@ -176,33 +189,30 @@
   .onglets-themes {
     position: static;
     display: flex;
-    gap: clamp(1.5rem, 3vw, 3rem);
+    gap: clamp(2rem, 4vw, 4rem);
     padding-top: 0;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--filet);
     background: none;
   }
 
   .onglet-theme {
     flex-direction: row;
-    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 0.6rem;
     min-height: 3.5rem;
-    padding: 0.4rem 0 0.75rem;
+    padding: 1rem 0 1rem;
+    font-size: 1.5rem;
   }
 
-  .onglet-theme img {
-    height: 2.75rem;
-  }
-
-  .onglet-theme::after {
-    left: 0;
-    right: 0;
-    bottom: 0.2rem;
+  .onglet-theme::before {
+    font-size: 0.75rem;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .onglet-theme:hover {
-    opacity: 1;
+    color: var(--blanc);
   }
 }
 

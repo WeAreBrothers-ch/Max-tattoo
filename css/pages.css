@@ -116,85 +116,82 @@
 }
 
 /*
- * Rendez-vous : les trois canaux sont des cartes à choisir (WhatsApp,
- * Instagram, e-mail). Celle qui est choisie passe au blanc, avec un losange
- * rouge ; le formulaire plus bas s'adapte (js/composeur.js).
+ * Rendez-vous : le canal se choisit d'une ligne, trois pastilles (WhatsApp,
+ * Instagram, e-mail). Celle qui est choisie passe au blanc ; le formulaire
+ * plus bas s'adapte (js/composeur.js). Les mêmes pastilles servent dans la
+ * barre d'envoi.
  */
 .canaux-consigne {
-  margin: 1rem 0 1.25rem;
+  margin: 1rem 0 1rem;
   color: var(--blanc-doux);
   font-size: 1.125rem;
 }
 
 .canaux {
-  display: grid;
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
-.canal {
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 0.5rem;
-  min-height: 7rem;
-  padding: 1.25rem 3rem 1.25rem 1.25rem;
+.canal,
+.canal-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0 1.25rem 0 1rem;
   border: 1px solid var(--filet);
-  background: rgb(0 0 0 / 0.45);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.4);
+  color: var(--blanc);
+  font-size: 1.25rem;
   line-height: 1;
-  transition: border-color 400ms var(--ease), background-color 400ms var(--ease);
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease);
 }
 
-.canal-nom {
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  letter-spacing: -0.015em;
+.canal-icone {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
-.canal-detail {
-  display: block;
-  letter-spacing: 0.08em;
-  color: var(--blanc-doux);
-}
-
-.canal-coche {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border: 1px solid var(--blanc-doux);
-  rotate: 45deg;
-  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
-}
-
-.canal[aria-pressed="true"] {
+.canal[aria-pressed="true"],
+.canal-puce[aria-pressed="true"] {
   border-color: var(--blanc);
-  background: rgb(244 241 235 / 0.08);
+  background: var(--blanc);
+  color: var(--noir);
+  text-shadow: none;
 }
 
-.canal[aria-pressed="true"] .canal-coche {
-  border-color: var(--sang-vif);
-  background: var(--sang-vif);
-}
-
-.canal:active {
+.canal:active,
+.canal-puce:active {
   opacity: 0.7;
 }
 
-@media (min-width: 768px) {
-  .canaux {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
-  }
-
-  .canal {
-    min-height: 10rem;
-    padding: 1.75rem 3.5rem 1.5rem 1.5rem;
+@media (hover: hover) and (pointer: fine) {
+  .canal:hover,
+  .canal-puce:hover {
+    border-color: var(--blanc);
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .canal:hover {
-    border-color: var(--blanc);
+/* Téléphone : trois pastilles égales sur une ligne, l'icône au-dessus du nom. */
+@media (max-width: 599px) {
+  .canaux {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .canal {
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 4.75rem;
+    padding: 0 0.25rem;
+    border-radius: 1.5rem;
+    font-size: 1rem;
   }
 }
 

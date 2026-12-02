@@ -163,42 +163,26 @@
 }
 
 .envoi-choix {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .envoi-label {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   color: var(--blanc-doux);
 }
 
 .envoi-option {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 2.75rem;
-  border: 1px solid var(--filet);
-  color: var(--blanc-doux);
-  transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease);
-}
-
-.envoi-option[aria-pressed="true"] {
-  border-color: var(--blanc);
-  color: var(--blanc);
-  box-shadow: inset 0 -2px 0 var(--sang-vif);
+  padding: 0 1rem 0 0.8rem;
+  font-size: 1.0625rem;
 }
 
 .envoi-bouton {
   min-height: 4rem;
   font-size: 1.125rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .envoi-option:hover {
-    border-color: var(--blanc);
-    color: var(--blanc);
-  }
 }
 
 /* L'aperçu : le message tel qu'il partira, sur papier sombre. */
