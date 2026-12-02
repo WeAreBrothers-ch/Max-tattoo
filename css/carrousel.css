@@ -15,7 +15,7 @@
   padding-inline: var(--gouttiere);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scroll-padding-inline: var(--gouttiere);
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -53,8 +53,22 @@
   line-height: 1.35;
 }
 
-.carrousel--grand > * {
-  align-self: start;
+.carrousel--grand {
+  align-items: stretch;
+}
+
+/* Les boutons « Réserver » alignés : chaque carte s'étire, le bouton se pose en bas. */
+.carrousel--grand .planche-grande {
+  display: flex;
+  flex-direction: column;
+}
+
+.carrousel--grand .planche-grande .bouton {
+  margin-top: auto;
+}
+
+.carrousel--grand .planche-grande-pensee {
+  margin-bottom: 1.25rem;
 }
 
 @media (min-width: 768px) {
@@ -75,10 +89,6 @@
 
   .carrousel--grand {
     --carte: calc((100% - 2 * var(--gap)) / 3.4);
-  }
-
-  .carrousel .planche-grande {
-    display: block;
   }
 
   /* La rangée tient dans la page : plus besoin de déborder dans la gouttière. */
@@ -138,19 +148,22 @@
   }
 }
 
-/* À la souris : la main ouverte, puis fermée pendant qu'on tire ; le calage attend le relâchement. */
-@media (hover: hover) and (pointer: fine) {
-  .carrousel {
-    cursor: grab;
-  }
+/*
+ * À la souris : la rangée n'est plus un conteneur de défilement natif, pour ne
+ * jamais retenir la molette de la page (js/carrousel.js la déplace). La main
+ * ouverte, puis fermée pendant qu'on tire.
+ */
+.carrousel.est-souris {
+  overflow: hidden;
+  scroll-snap-type: none;
+  cursor: grab;
+  user-select: none;
+}
 
-  .carrousel.est-tire {
-    cursor: grabbing;
-    scroll-snap-type: none;
-    user-select: none;
-  }
+.carrousel.est-souris img {
+  -webkit-user-drag: none;
+}
 
-  .carrousel.est-tire * {
-    pointer-events: none;
-  }
+.carrousel.est-souris.est-tire {
+  cursor: grabbing;
 }

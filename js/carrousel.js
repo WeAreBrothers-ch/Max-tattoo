@@ -55,41 +55,90 @@ export function initCarrousels() {
       rangee.scrollBy({ left: Number(bouton.dataset.sens) * pas, behavior: "smooth" });
     });
 
-    // À la souris, on attrape la rangée et on la tire (au doigt, le défilement natif suffit).
-    let depart = null;
-    let tire = false;
-    rangee.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0) {
-        return;
-      }
-      depart = { x: event.clientX, gauche: rangee.scrollLeft };
-      tire = false;
-    });
-    window.addEventListener("pointermove", (event) => {
-      if (!depart) {
-        return;
-      }
-      const dx = event.clientX - depart.x;
-      if (!tire && Math.abs(dx) > 6) {
-        tire = true;
-        rangee.classList.add("est-tire");
-      }
-      if (tire) {
-        rangee.scrollLeft = depart.gauche - dx;
-      }
-    });
-    window.addEventListener("pointerup", () => {
-      if (!depart) {
-        return;
-      }
-      depart = null;
-      if (tire) {
-        // Le relâchement ne doit pas ouvrir l'image sous la souris.
-        rangee.addEventListener("click", (event) => event.stopPropagation(), { capture: true, once: true });
-        window.setTimeout(() => rangee.classList.remove("est-tire"), 0);
-      }
-    });
-    rangee.addEventListener("dragstart", (event) => event.preventDefault());
+    /*
+     * À la souris et au pavé tactile, la rangée n'est pas un conteneur de
+     * défilement natif (overflow caché) : la molette verticale ne s'y accroche
+     * jamais, la page défile toujours. Seuls le glissement, les flèches et le
+     * défilement franchement horizontal la déplacent. Au doigt, le défilement
+     * natif (CSS) suffit.
+     */
+    const souris = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (souris) {
+      rangee.classList.add("est-souris");
+      let minuteur = 0;
+      const caler = () => {
+        const liste = cartes();
+        const bord = rangee.getBoundingClientRect().left + (Number.parseFloat(getComputedStyle(rangee).paddingLeft) || 0);
+        const proche = liste.reduce((meilleur, carte) =>
+          Math.abs(carte.getBoundingClientRect().left - bord) < Math.abs(meilleur.getBoundingClientRect().left - bord) ? carte : meilleur
+        );
+        rangee.scrollBy({ left: proche.getBoundingClientRect().left - bord, behavior: "smooth" });
+      };
+
+      rangee.addEventListener(
+        "wheel",
+        (event) => {
+          if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
+            return;
+          }
+          event.preventDefault();
+          rangee.scrollLeft += event.deltaX;
+          window.clearTimeout(minuteur);
+          minuteur = window.setTimeout(caler, 140);
+        },
+        { passive: false }
+      );
+
+      let depart = null;
+      let tire = false;
+      rangee.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) {
+          return;
+        }
+        depart = { x: event.clientX, gauche: rangee.scrollLeft };
+        tire = false;
+      });
+      window.addEventListener("pointermove", (event) => {
+        if (!depart) {
+          return;
+        }
+        const dx = event.clientX - depart.x;
+        if (!tire && Math.abs(dx) > 6) {
+          tire = true;
+          rangee.classList.add("est-tire");
+        }
+        if (tire) {
+          rangee.scrollLeft = depart.gauche - dx;
+        }
+      });
+      const relacher = () => {
+        if (!depart) {
+          return;
+        }
+        depart = null;
+        if (tire) {
+          rangee.classList.remove("est-tire");
+          caler();
+          // Le relâchement ne doit pas ouvrir l'image sous la souris.
+          rangee.dataset.apresGlisse = "1";
+          window.setTimeout(() => delete rangee.dataset.apresGlisse, 60);
+        }
+        tire = false;
+      };
+      window.addEventListener("pointerup", relacher);
+      window.addEventListener("pointercancel", relacher);
+      rangee.addEventListener(
+        "click",
+        (event) => {
+          if (rangee.dataset.apresGlisse) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        },
+        true
+      );
+      rangee.addEventListener("dragstart", (event) => event.preventDefault());
+    }
 
     rangee.addEventListener("scroll", () => window.requestAnimationFrame(mettreAJour), { passive: true });
     window.addEventListener("resize", mettreAJour);
