@@ -13,7 +13,11 @@
   gap: var(--gap);
   margin-inline: calc(var(--gouttiere) * -1);
   padding-inline: var(--gouttiere);
+  padding-bottom: 1.25rem;
+  margin-bottom: -1.25rem;
   overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scroll-padding-inline: var(--gouttiere);
