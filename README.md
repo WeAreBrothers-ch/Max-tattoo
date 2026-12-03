@@ -11,7 +11,7 @@ Site de Maxime, tatoueur en Suisse romande. Pages statiques, sans framework ni �
 | `tatouages.html` | Quatre dessins de Maxime, posés sans cadre sur la gravure ; on en choisit un et seul ce thème s'affiche : croquis et peau, films, autres pièces, visionneuse plein écran |
 | `processus.html` | Le chemin d'un seul dessin : un cadre montre les quatre temps (carnet, encre, séance, après) et, pour chacun, des films, des croquis |
 | `rendez-vous.html` | Écrire, le message déjà écrit sur une carte où l'on choisit les mots soulignés (prêt pour l'e-mail ou Instagram), déroulement, studio, soins, questions |
-| `404.html` | Page introuvable (chemins depuis la racine : `<base href="/">`) |
+| `404.html` | Page introuvable (chemins depuis le dossier du site : `<base href="/Max-tattoo/">` pour GitHub Pages) |
 
 ## Direction
 
@@ -139,7 +139,7 @@ puis ouvrir `http://localhost:8000/`.
 
 - **WhatsApp de Maxime** : le lien « WhatsApp » du pied de page de Rendez-vous est marqué `data-a-completer="whatsapp"`. Remplacer son `href="#"` par `https://wa.me/41791234567` (indicatif et numéro, sans « + » ni espaces). Le formulaire reprend ce numéro tout seul ; tant qu'il manque, WhatsApp s'ouvre sans destinataire.
 - **Instagram et e-mail de Maxime** : les liens sont marqués `data-a-completer="instagram"` et `data-a-completer="e-mail"` (menu, pied de page, page Rendez-vous). Remplacer leur `href="#"` par l'adresse du compte et par `mailto:…`. Le bouton « Envoyer par e-mail » du message préparé reprend cette adresse tout seul ; tant qu'elle manque, la messagerie s'ouvre sans destinataire.
-- **Adresse du site** : une fois le domaine connu, passer `og:image` en adresse absolue (`https://…/assets/img/partage.jpg`) pour les aperçus de partage.
+- **Adresse du site** : une fois le domaine connu, passer `og:image` en adresse absolue (`https://…/assets/img/partage.jpg`) pour les aperçus de partage, et remettre `<base href="/">` dans `404.html` (aujourd'hui `/Max-tattoo/`, le dossier du site sur GitHub Pages) : sinon la page introuvable s'affiche sans style.
 - Contenus à relire avec Maxime : notes de la page Processus (écrites dans sa voix), tailles et emplacements des flashs, saisons passées, date de mise à jour du catalogue.
 
 ## Carrousels et vidéo
