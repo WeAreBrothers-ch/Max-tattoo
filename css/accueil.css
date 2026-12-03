@@ -44,12 +44,12 @@
 }
 
 .ouverture-nom {
-  /* « Maxime » mesure 3,21 em : le mot occupe toute la largeur. */
-  font-size: 28vw;
-  font-size: calc(100cqi / 3.3);
+  /* « Brightend » mesure 4,06 em : le mot occupe toute la largeur. */
+  font-size: 22vw;
+  font-size: calc(100cqi / 4.15);
   line-height: 0.8;
   letter-spacing: -0.02em;
-  margin: 0.08em 0 -0.035em -0.035em;
+  margin: 0.08em 0 0.2em -0.035em; /* le g descend sous la ligne */
   white-space: nowrap;
 }
 
@@ -83,7 +83,7 @@
 /* Téléphone à l'horizontale : le nom tient au-dessus de la barre. */
 @media (orientation: landscape) and (max-height: 540px) {
   .ouverture-nom {
-    font-size: min(calc(100cqi / 3.3), 38svh);
+    font-size: min(calc(100cqi / 4.15), 38svh);
   }
 
   .ouverture-milieu {
