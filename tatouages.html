@@ -108,51 +108,41 @@
           <p class="chapitre-compte cap">Trois pièces, deux films</p>
           <p class="chapitre-texte">Le premier sujet de Maxime, celui qu'il n'a jamais lâché. Elle tient, elle offre, elle menace&nbsp;: dague, roses, serpent. Presque toujours sur la cuisse ou l'avant-bras, où elle se lit debout.</p>
         </header>
-        <div class="chapitre-corps">
-          <div class="paire" data-visionneuse>
+        <div class="chapitre-corps" data-visionneuse>
+          <div class="chapitre-piste">
             <p class="bloc-titre cap"><span>Du carnet à la peau</span><span>Main à la dague</span></p>
-            <div class="paire-grille">
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre papier"><img src="assets/img/cn-3.jpg" alt="Croquis au crayon rouge de deux mains, l'une tenant une dague, l'autre des roses" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-dague.jpg" alt="La main à la dague tatouée sur une cuisse, cicatrisée" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Cuisse, cicatrisée</span></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-films">
-            <p class="bloc-titre cap"><span>En mouvement</span></p>
-            <div class="films">
-              <figure class="film">
-                <div class="cadre"><video id="film-jambes" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-jambes.jpg" aria-label="Les deux mains, sur les cuisses, en vidéo"><source src="assets/video/v-jambes.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Les deux mains</span><button class="film-pause cap" type="button" data-pause aria-controls="film-jambes" hidden>Pause</button></figcaption>
-              </figure>
-              <figure class="film">
-                <div class="cadre"><video id="film-serpent" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-serpent.jpg" aria-label="Le serpent et la main sur la cuisse, en vidéo"><source src="assets/video/v-serpent.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Serpent et main</span><button class="film-pause cap" type="button" data-pause aria-controls="film-serpent" hidden>Pause</button></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-pieces">
-            <p class="bloc-titre cap"><span>Les autres pièces</span></p>
-            <div class="pieces pieces--chapitre carrousel" data-visionneuse data-carrousel>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-roses.jpg" alt="Main tenant des roses, tatouée sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Main aux roses</span><span class="legende-lieu cap">Cuisse</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-serpent.jpg" alt="Serpent enlaçant une main baguée, tatoué sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Serpent et main</span><span class="legende-lieu cap">Cuisse</span></figcaption>
-              </figure>
-            </div>
-            <nav class="chapitre-suite" aria-label="Autres thèmes">
-              <a class="bouton bouton--plein bouton--large cap" href="#betes"><span>Thème suivant&nbsp;: Bêtes</span><span class="fleche" aria-hidden="true">→</span></a>
-              <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche" aria-hidden="true">↑</span></a>
-            </nav>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre papier"><img src="assets/img/cn-3.jpg" alt="Croquis au crayon rouge de deux mains, l'une tenant une dague, l'autre des roses" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-dague.jpg" alt="La main à la dague tatouée sur une cuisse, cicatrisée" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Cuisse, cicatrisée</span></figcaption>
+            </figure>
+            <p class="masque">En mouvement</p>
+            <figure class="film">
+              <div class="cadre"><video id="film-jambes" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-jambes.jpg" aria-label="Les deux mains, sur les cuisses, en vidéo"><source src="assets/video/v-jambes.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Les deux mains</span><button class="film-pause cap" type="button" data-pause aria-controls="film-jambes" hidden>Pause</button></figcaption>
+            </figure>
+            <figure class="film">
+              <div class="cadre"><video id="film-serpent" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-serpent.jpg" aria-label="Le serpent et la main sur la cuisse, en vidéo"><source src="assets/video/v-serpent.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Serpent et main</span><button class="film-pause cap" type="button" data-pause aria-controls="film-serpent" hidden>Pause</button></figcaption>
+            </figure>
+            <p class="masque">Les autres pièces</p>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-roses.jpg" alt="Main tenant des roses, tatouée sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Main aux roses</span><span class="legende-lieu cap">Cuisse</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-serpent.jpg" alt="Serpent enlaçant une main baguée, tatoué sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Serpent et main</span><span class="legende-lieu cap">Cuisse</span></figcaption>
+            </figure>
           </div>
         </div>
+        <nav class="chapitre-suite" aria-label="Autres thèmes">
+          <a class="bouton bouton--plein bouton--large cap" href="#betes"><span>Thème suivant&nbsp;: Bêtes</span><span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
+        </nav>
       </section>
 
       <section class="chapitre chapitre--un-film contenu voile" id="betes" aria-labelledby="titre-betes" data-theme>
@@ -163,51 +153,41 @@
           <p class="chapitre-compte cap">Quatre pièces, un film</p>
           <p class="chapitre-texte">Venues des enluminures et des bestiaires&nbsp;: des animaux qu'on reconnaît sans pouvoir tout à fait les nommer. Elles se posent là où le corps bouge, pour que le dessin bouge avec.</p>
         </header>
-        <div class="chapitre-corps">
-          <div class="paire" data-visionneuse>
+        <div class="chapitre-corps" data-visionneuse>
+          <div class="chapitre-piste">
             <p class="bloc-titre cap"><span>Du carnet à la peau</span><span>Tête de bouc</span></p>
-            <div class="paire-grille">
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre papier"><img src="assets/img/cn-5.jpg" alt="Page de carnet au crayon rouge : crâne de bouc, cierge et fleurs" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-cuisse-bete.jpg" alt="Tête de bouc cornue, tatouée sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Cuisse, cicatrisée</span></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-films">
-            <p class="bloc-titre cap"><span>En mouvement</span></p>
-            <div class="films films--un">
-              <figure class="film">
-                <div class="cadre"><video id="film-hirondelle" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-hirondelle.jpg" aria-label="L'hirondelle sur le flanc, en vidéo"><source src="assets/video/v-hirondelle.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Hirondelle, sur le flanc</span><button class="film-pause cap" type="button" data-pause aria-controls="film-hirondelle" hidden>Pause</button></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-pieces">
-            <p class="bloc-titre cap"><span>Les autres pièces</span></p>
-            <div class="pieces pieces--chapitre carrousel" data-visionneuse data-carrousel>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-mollet.jpg" alt="Chouette tenant un sceptre, tatouée sur un mollet" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Chouette au sceptre</span><span class="legende-lieu cap">Mollet</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-hirondelle.jpg" alt="Hirondelle tatouée sur le flanc" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Hirondelle</span><span class="legende-lieu cap">Flanc</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-coeur.jpg" alt="Cœur ailé surmonté de lys, tatoué sur une cuisse" loading="lazy" decoding="async" width="900" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Cœur ailé</span><span class="legende-lieu cap">Cuisse</span></figcaption>
-              </figure>
-            </div>
-            <nav class="chapitre-suite" aria-label="Autres thèmes">
-              <a class="bouton bouton--plein bouton--large cap" href="#cranes"><span>Thème suivant&nbsp;: Crânes</span><span class="fleche" aria-hidden="true">→</span></a>
-              <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche" aria-hidden="true">↑</span></a>
-            </nav>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre papier"><img src="assets/img/cn-5.jpg" alt="Page de carnet au crayon rouge : crâne de bouc, cierge et fleurs" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-cuisse-bete.jpg" alt="Tête de bouc cornue, tatouée sur une cuisse" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Cuisse, cicatrisée</span></figcaption>
+            </figure>
+            <p class="masque">En mouvement</p>
+            <figure class="film">
+              <div class="cadre"><video id="film-hirondelle" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-hirondelle.jpg" aria-label="L'hirondelle sur le flanc, en vidéo"><source src="assets/video/v-hirondelle.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Hirondelle, sur le flanc</span><button class="film-pause cap" type="button" data-pause aria-controls="film-hirondelle" hidden>Pause</button></figcaption>
+            </figure>
+            <p class="masque">Les autres pièces</p>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-mollet.jpg" alt="Chouette tenant un sceptre, tatouée sur un mollet" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Chouette au sceptre</span><span class="legende-lieu cap">Mollet</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-hirondelle.jpg" alt="Hirondelle tatouée sur le flanc" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Hirondelle</span><span class="legende-lieu cap">Flanc</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-coeur.jpg" alt="Cœur ailé surmonté de lys, tatoué sur une cuisse" loading="lazy" decoding="async" width="900" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Cœur ailé</span><span class="legende-lieu cap">Cuisse</span></figcaption>
+            </figure>
           </div>
         </div>
+        <nav class="chapitre-suite" aria-label="Autres thèmes">
+          <a class="bouton bouton--plein bouton--large cap" href="#cranes"><span>Thème suivant&nbsp;: Crânes</span><span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
+        </nav>
       </section>
 
       <section class="chapitre contenu voile" id="cranes" aria-labelledby="titre-cranes" data-theme>
@@ -218,59 +198,49 @@
           <p class="chapitre-compte cap">Cinq pièces, deux films</p>
           <p class="chapitre-texte">Rien de morbide&nbsp;: le crâne est ce qui reste, le cierge ce qui éclaire, la brume ce qui passe. Des pièces verticales, souvent sur l'avant-bras, qu'on lit de bas en haut.</p>
         </header>
-        <div class="chapitre-corps">
-          <div class="paire" data-visionneuse>
+        <div class="chapitre-corps" data-visionneuse>
+          <div class="chapitre-piste">
             <p class="bloc-titre cap"><span>Du carnet à la peau</span><span>Crânes dans la brume</span></p>
-            <div class="paire-grille">
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre papier"><img src="assets/img/cn-7.jpg" alt="Croquis au crayon rouge : des crânes dans les nuages" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-cranes-nuages.jpg" alt="Crânes dans les nuages, tatoués sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Avant-bras, cicatrisé</span></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-films">
-            <p class="bloc-titre cap"><span>En mouvement</span></p>
-            <div class="films">
-              <figure class="film">
-                <div class="cadre"><video id="film-cranes" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-cranes.jpg" aria-label="Les crânes dans la brume sur l'avant-bras, en vidéo"><source src="assets/video/v-cranes.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Crânes dans la brume</span><button class="film-pause cap" type="button" data-pause aria-controls="film-cranes" hidden>Pause</button></figcaption>
-              </figure>
-              <figure class="film">
-                <div class="cadre"><video id="film-eglise" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-eglise.jpg" aria-label="La cathédrale sur l'avant-bras, en vidéo"><source src="assets/video/v-eglise.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Cathédrale</span><button class="film-pause cap" type="button" data-pause aria-controls="film-eglise" hidden>Pause</button></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-pieces">
-            <p class="bloc-titre cap"><span>Les autres pièces</span></p>
-            <div class="pieces pieces--chapitre carrousel" data-visionneuse data-carrousel>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-crane-cierge.jpg" alt="Crâne surmonté d'un cierge, tatoué sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Crâne et cierge</span><span class="legende-lieu cap">Avant-bras</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-masse.jpg" alt="Masse d'armes enchaînée et croix ansée, tatouées sur le flanc" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Masse et croix ansée</span><span class="legende-lieu cap">Flanc</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-eglise.jpg" alt="Cathédrale dans les nuages, tatouée sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Cathédrale</span><span class="legende-lieu cap">Avant-bras</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-avant-bras.jpg" alt="Cœur ardent couronné de flammes, tatoué à l'arrière du bras" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Cœur ardent</span><span class="legende-lieu cap">Bras</span></figcaption>
-              </figure>
-            </div>
-            <nav class="chapitre-suite" aria-label="Autres thèmes">
-              <a class="bouton bouton--plein bouton--large cap" href="#yeux"><span>Thème suivant&nbsp;: Yeux et soleils</span><span class="fleche" aria-hidden="true">→</span></a>
-              <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche" aria-hidden="true">↑</span></a>
-            </nav>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre papier"><img src="assets/img/cn-7.jpg" alt="Croquis au crayon rouge : des crânes dans les nuages" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="I">Le croquis</span><span class="legende-lieu cap">Crayon rouge</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-cranes-nuages.jpg" alt="Crânes dans les nuages, tatoués sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Avant-bras, cicatrisé</span></figcaption>
+            </figure>
+            <p class="masque">En mouvement</p>
+            <figure class="film">
+              <div class="cadre"><video id="film-cranes" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-cranes.jpg" aria-label="Les crânes dans la brume sur l'avant-bras, en vidéo"><source src="assets/video/v-cranes.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Crânes dans la brume</span><button class="film-pause cap" type="button" data-pause aria-controls="film-cranes" hidden>Pause</button></figcaption>
+            </figure>
+            <figure class="film">
+              <div class="cadre"><video id="film-eglise" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-eglise.jpg" aria-label="La cathédrale sur l'avant-bras, en vidéo"><source src="assets/video/v-eglise.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Cathédrale</span><button class="film-pause cap" type="button" data-pause aria-controls="film-eglise" hidden>Pause</button></figcaption>
+            </figure>
+            <p class="masque">Les autres pièces</p>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-crane-cierge.jpg" alt="Crâne surmonté d'un cierge, tatoué sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Crâne et cierge</span><span class="legende-lieu cap">Avant-bras</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-masse.jpg" alt="Masse d'armes enchaînée et croix ansée, tatouées sur le flanc" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Masse et croix ansée</span><span class="legende-lieu cap">Flanc</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-eglise.jpg" alt="Cathédrale dans les nuages, tatouée sur un avant-bras" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Cathédrale</span><span class="legende-lieu cap">Avant-bras</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-avant-bras.jpg" alt="Cœur ardent couronné de flammes, tatoué à l'arrière du bras" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Cœur ardent</span><span class="legende-lieu cap">Bras</span></figcaption>
+            </figure>
           </div>
         </div>
+        <nav class="chapitre-suite" aria-label="Autres thèmes">
+          <a class="bouton bouton--plein bouton--large cap" href="#yeux"><span>Thème suivant&nbsp;: Yeux et soleils</span><span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
+        </nav>
       </section>
 
       <section class="chapitre chapitre--un-film contenu voile" id="yeux" aria-labelledby="titre-yeux" data-theme>
@@ -281,47 +251,37 @@
           <p class="chapitre-compte cap">Trois pièces, un film</p>
           <p class="chapitre-texte">Les figures les plus anciennes du répertoire, celles des cadrans et des frontispices. Elles se placent au centre du corps&nbsp;: sternum, poitrine, pli du coude.</p>
         </header>
-        <div class="chapitre-corps">
-          <div class="paire" data-visionneuse>
+        <div class="chapitre-corps" data-visionneuse>
+          <div class="chapitre-piste">
             <p class="bloc-titre cap"><span>Du flash à la peau</span><span>Œil rayonnant</span></p>
-            <div class="paire-grille">
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre papier"><img src="assets/img/fl-oeil.jpg" alt="Flash à l'encre noire : un œil rayonnant" loading="lazy" decoding="async" width="660" height="880" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="I">Le flash</span><span class="legende-lieu cap">Encre noire</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-oeil.jpg" alt="Œil rayonnant tatoué à l'arrière du coude" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Coude, cicatrisé</span></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-films">
-            <p class="bloc-titre cap"><span>En mouvement</span></p>
-            <div class="films films--un">
-              <figure class="film">
-                <div class="cadre"><video id="film-boussole" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-boussole.jpg" aria-label="La rose des vents sur le sternum, en vidéo"><source src="assets/video/v-boussole.mp4" type="video/mp4" /></video></div>
-                <figcaption class="film-legende"><span class="film-titre">Rose des vents, sur le sternum</span><button class="film-pause cap" type="button" data-pause aria-controls="film-boussole" hidden>Pause</button></figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="bloc bloc-pieces">
-            <p class="bloc-titre cap"><span>Les autres pièces</span></p>
-            <div class="pieces pieces--chapitre carrousel" data-visionneuse data-carrousel>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-sternum.jpg" alt="Rose des vents cerclée d'un serpent, tatouée sur le sternum" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Rose des vents</span><span class="legende-lieu cap">Sternum</span></figcaption>
-              </figure>
-              <figure class="oeuvre" data-revele="image">
-                <div class="cadre"><img class="photo" src="assets/img/tt-soleil.jpg" alt="Soleil à visage tatoué sur la poitrine" loading="lazy" decoding="async" width="675" height="900" /></div>
-                <figcaption class="legende"><span class="legende-titre">Soleil à visage</span><span class="legende-lieu cap">Poitrine</span></figcaption>
-              </figure>
-            </div>
-            <nav class="chapitre-suite" aria-label="Autres thèmes">
-              <a class="bouton bouton--plein bouton--large cap" href="flashs.html"><span>Les flashs disponibles</span><span class="fleche" aria-hidden="true">→</span></a>
-              <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche" aria-hidden="true">↑</span></a>
-            </nav>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre papier"><img src="assets/img/fl-oeil.jpg" alt="Flash à l'encre noire : un œil rayonnant" loading="lazy" decoding="async" width="660" height="880" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="I">Le flash</span><span class="legende-lieu cap">Encre noire</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-oeil.jpg" alt="Œil rayonnant tatoué à l'arrière du coude" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre" data-num="II">La peau</span><span class="legende-lieu cap">Coude, cicatrisé</span></figcaption>
+            </figure>
+            <p class="masque">En mouvement</p>
+            <figure class="film">
+              <div class="cadre"><video id="film-boussole" data-autoplay muted loop playsinline preload="none" poster="assets/video/v-boussole.jpg" aria-label="La rose des vents sur le sternum, en vidéo"><source src="assets/video/v-boussole.mp4" type="video/mp4" /></video></div>
+              <figcaption class="film-legende"><span class="film-titre">Rose des vents, sur le sternum</span><button class="film-pause cap" type="button" data-pause aria-controls="film-boussole" hidden>Pause</button></figcaption>
+            </figure>
+            <p class="masque">Les autres pièces</p>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-sternum.jpg" alt="Rose des vents cerclée d'un serpent, tatouée sur le sternum" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Rose des vents</span><span class="legende-lieu cap">Sternum</span></figcaption>
+            </figure>
+            <figure class="oeuvre" data-revele="image">
+              <div class="cadre"><img class="photo" src="assets/img/tt-soleil.jpg" alt="Soleil à visage tatoué sur la poitrine" loading="lazy" decoding="async" width="675" height="900" /></div>
+              <figcaption class="legende"><span class="legende-titre">Soleil à visage</span><span class="legende-lieu cap">Poitrine</span></figcaption>
+            </figure>
           </div>
         </div>
+        <nav class="chapitre-suite" aria-label="Autres thèmes">
+          <a class="bouton bouton--plein bouton--large cap" href="flashs.html"><span>Les flashs disponibles</span><span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton bouton--large cap" href="#themes"><span>Tous les thèmes</span><span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
+        </nav>
       </section>
     </div>
   </main>
@@ -329,12 +289,12 @@
   <footer class="pied contenu voile">
     <div class="pied-appel">
       <p class="cap">Un dessin vous attend&nbsp;?</p>
-      <a class="pied-geant" href="rendez-vous.html">Prendre <span class="insecable">rendez-vous&nbsp;<span class="fleche" aria-hidden="true">→</span></span></a>
+      <a class="pied-geant" href="rendez-vous.html#message">Prendre <span class="insecable">rendez-vous&nbsp;<span class="fleche" aria-hidden="true">→</span></span></a>
     </div>
     <div class="pied-bas cap">
       <span>© 2026 Maxime, tatoueur · Photos&nbsp;: Nella Stücker</span>
       <span class="pied-liens"><a href="#" data-a-completer="instagram">Instagram</a><a href="#" data-a-completer="e-mail">E-mail</a></span>
-      <a href="#top">Haut de page ↑</a>
+      <a class="lien-haut" href="#top">Haut de page <span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
     </div>
   </footer>
 

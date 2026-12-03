@@ -2,13 +2,13 @@
  * Processus : un seul cadre pour les quatre temps d'un dessin. Toucher un
  * temps (ou glisser l'image du doigt) découvre son image de bas en haut et
  * n'affiche que sa documentation ; le temps vit dans l'adresse (#encre…).
- * Deux flèches sur l'image et les touches ← → font de même.
+ * Sous l'image, une flèche ramène au temps précédent, un bouton mène au
+ * suivant (puis au rendez-vous) ; les touches ← → font de même.
  * Les vidéos du cadre ne tournent que si le cadre est à l'écran.
  * Sans script, les quatre temps se suivent et le cadre montre le carnet.
  */
 
 const GLISSE_SEUIL_PX = 40;
-const ROMAINS = ["I", "II", "III", "IV", "V", "VI"];
 
 export function initProcessus() {
   const racine = document.querySelector("[data-processus]");
@@ -19,10 +19,12 @@ export function initProcessus() {
   const medias = Array.from(cadre.querySelectorAll("[data-media]"));
   const etapes = Array.from(racine.querySelectorAll("[data-etape]")).filter((etape) => etape instanceof HTMLElement);
   const navigation = Array.from(racine.querySelectorAll(".scene-etape"));
-  const compteur = racine.querySelector("[data-scene-compteur]");
-  const aide = racine.querySelector(".scene-aide");
+  const suite = racine.querySelector("[data-scene-suite]");
   const precedente = racine.querySelector("[data-scene-prec]");
   const suivante = racine.querySelector("[data-scene-suiv]");
+  const suivanteNom = racine.querySelector("[data-scene-suiv-nom]");
+  const titres = etapes.map((etape) => etape.querySelector("h2")?.textContent?.trim() || "");
+  const RENDEZ_VOUS = "rendez-vous.html";
   const noms = etapes.map((etape) => etape.id);
   if (etapes.length === 0 || medias.length !== etapes.length) {
     return;
@@ -33,8 +35,8 @@ export function initProcessus() {
   let cadreVisible = false;
 
   racine.classList.add("processus-actif");
-  if (aide instanceof HTMLElement) {
-    aide.hidden = false;
+  if (suite instanceof HTMLElement) {
+    suite.hidden = false;
   }
   medias.forEach((media) => {
     if (media instanceof HTMLVideoElement && reduit) {
@@ -84,17 +86,7 @@ export function initProcessus() {
         lien.removeAttribute("aria-current");
       }
     });
-    if (precedente instanceof HTMLButtonElement) {
-      precedente.hidden = false;
-      precedente.disabled = index === 0;
-    }
-    if (suivante instanceof HTMLButtonElement) {
-      suivante.hidden = false;
-      suivante.disabled = index === etapes.length - 1;
-    }
-    if (compteur) {
-      compteur.textContent = `${ROMAINS[index]} / ${ROMAINS[etapes.length - 1]}`;
-    }
+    majSuite(index);
     if (adresse) {
       history.replaceState(null, "", `#${noms[index]}`);
     }
@@ -104,6 +96,40 @@ export function initProcessus() {
       racine.scrollIntoView({ block: "start", behavior: reduit ? "auto" : "smooth" });
     }
   }
+
+  /** La flèche et le bouton sous l'image disent où ils mènent. @param {number} index */
+  function majSuite(index) {
+    if (precedente instanceof HTMLAnchorElement) {
+      const premier = index === 0;
+      precedente.href = `#${noms[Math.max(0, index - 1)]}`;
+      precedente.setAttribute("aria-label", premier ? "Étape précédente" : `Étape précédente\u00a0: ${titres[index - 1]}`);
+      if (premier) {
+        precedente.setAttribute("aria-disabled", "true");
+        precedente.tabIndex = -1;
+      } else {
+        precedente.removeAttribute("aria-disabled");
+        precedente.removeAttribute("tabindex");
+      }
+    }
+    if (suivante instanceof HTMLAnchorElement) {
+      const dernier = index === etapes.length - 1;
+      suivante.href = dernier ? RENDEZ_VOUS : `#${noms[index + 1]}`;
+      if (suivanteNom) {
+        suivanteNom.textContent = dernier ? "Prendre rendez-vous" : `Étape suivante\u00a0: ${titres[index + 1]}`;
+      }
+    }
+  }
+
+  precedente?.addEventListener("click", (event) => {
+    event.preventDefault();
+    montrer(courant - 1);
+  });
+  suivante?.addEventListener("click", (event) => {
+    if (courant < etapes.length - 1) {
+      event.preventDefault();
+      montrer(courant + 1);
+    }
+  });
 
   racine.querySelectorAll("[data-etape-lien]").forEach((lien) => {
     lien.addEventListener("click", (event) => {
@@ -116,8 +142,6 @@ export function initProcessus() {
     });
   });
 
-  precedente?.addEventListener("click", () => montrer(courant - 1));
-  suivante?.addEventListener("click", () => montrer(courant + 1));
   // Flèches du clavier, tant qu'on n'écrit pas dans un champ.
   document.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) {

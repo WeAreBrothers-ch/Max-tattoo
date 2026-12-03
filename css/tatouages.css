@@ -89,17 +89,20 @@
     font-size: clamp(1.375rem, 2.2vw, 2rem);
   }
 
-  @media (hover: hover) and (pointer: fine) {
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .theme-choix:hover .theme-choix-image img {
     scale: 1.05;
   }
 }
 
 /*
- * Un thème choisi : les quatre emblèmes en onglets, collés sous la barre du
- * haut sur téléphone et tablette, en ligne en tête de page sur ordinateur.
- * Collés, ils remontent sous le fondu de la barre : noir plein d'un bord à
- * l'autre, sans jour entre les deux.
+ * Un thème choisi : les quatre dessins de Maxime en onglets. Celui qu'on
+ * regarde est en pleine lumière, les autres restent dans l'ombre. Collés
+ * sous la barre du haut sur téléphone et tablette ; en ligne en tête de page
+ * sur ordinateur. Collés, ils remontent sous le fondu de la barre : noir
+ * plein d'un bord à l'autre, sans jour entre les deux.
  */
 .themes-vue {
   --sous-barre: 0.8rem;
@@ -112,131 +115,143 @@
   z-index: 5;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-top: calc(var(--sous-barre) + 0.25rem);
+  padding-top: var(--sous-barre);
   border-bottom: 1px solid var(--filet);
   background: var(--noir);
-  counter-reset: theme;
 }
 
-/* Les emblèmes ouvrent déjà les thèmes ; la navigation reste de simples mots. */
 .onglet-theme {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  min-height: 3.5rem;
-  padding: 0.5rem 0.2rem 0.75rem;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0.4rem 0.2rem 0.7rem;
   color: var(--blanc-doux);
-  font-size: 1.0625rem;
+  font-size: 0.875rem;
   line-height: 1;
-  counter-increment: theme;
-  transition: color 400ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 300ms var(--ease);
 }
 
+/* Les dessins des autres thèmes restent dans l'ombre ; le nom, lui, reste lisible. */
 .onglet-theme img {
-  display: none;
+  display: block;
+  width: auto;
+  height: 2.5rem;
+  object-fit: contain;
+  opacity: 0.4;
+  transition: opacity 250ms var(--ease), scale 200ms var(--ease);
 }
 
-.onglet-theme::before {
-  content: counter(theme, upper-roman);
-  color: var(--sang-vif);
-  font-family: var(--font-capitales);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-}
-
+/* Le thème ouvert : pleine lumière, un trait blanc sur le filet. */
 .onglet-theme::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
-  border-top: 2px solid var(--blanc);
+  border-top: 1px solid var(--blanc);
   transform: scaleX(0);
-  transition: transform 500ms var(--ease);
+  transition: transform 250ms var(--ease);
 }
 
 .onglet-theme[aria-current="true"] {
   color: var(--blanc);
 }
 
+.onglet-theme[aria-current="true"] img {
+  opacity: 1;
+}
+
 .onglet-theme[aria-current="true"]::after {
   transform: scaleX(1);
 }
 
-.onglet-theme:active {
-  opacity: 0.8;
-}
-
-@media (min-width: 1024px) {
-  .themes-vue {
-    padding-top: calc(var(--entete-h) + 1.5rem);
-  }
-
-  .onglets-themes {
-    position: static;
-    display: flex;
-    gap: clamp(2rem, 4vw, 4rem);
-    padding-top: 0;
-    border-bottom: 1px solid var(--filet);
-    background: none;
-  }
-
-  .onglet-theme {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: flex-start;
-    gap: 0.6rem;
-    min-height: 3.5rem;
-    padding: 1rem 0 1rem;
-    font-size: 1.5rem;
-  }
-
-  .onglet-theme::before {
-    font-size: 0.75rem;
-  }
+.onglet-theme:active img {
+  scale: 0.96;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .onglet-theme:hover {
     color: var(--blanc);
   }
+
+  .onglet-theme:hover img {
+    opacity: 0.85;
+    scale: 1.04;
+  }
+}
+
+@media (min-width: 768px) {
+  .onglet-theme {
+    font-size: 1rem;
+  }
+
+  .onglet-theme img {
+    height: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .themes-vue {
+    padding-top: calc(var(--entete-h) + 1rem);
+  }
+
+  .onglets-themes {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-top: 0;
+    background: none;
+  }
+
+  .onglet-theme {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 0 1rem;
+    font-size: 1.125rem;
+  }
+
+  .onglet-theme img {
+    height: 3.25rem;
+  }
 }
 
 /*
- * Un chapitre. Téléphone : le dessin de Maxime en frontispice, centré, puis
- * le texte, la pensée, le croquis et la peau, les films, les autres pièces.
- * Ordinateur : le frontispice et le titre à gauche, le texte à droite.
+ * Un chapitre. En tête, le titre et le compte à gauche, le dessin de Maxime
+ * à droite, le texte sous un filet. Puis les images du thème en une frise :
+ * toutes à la même hauteur, dans l'ordre du livre (le croquis, la peau, les
+ * films, les autres pièces).
  */
 .chapitre {
-  padding-top: 2rem;
+  padding-top: 1.75rem;
   padding-bottom: 1rem;
   scroll-margin-top: var(--haut);
 }
 
 .chapitre-tete {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.chapitre-embleme {
-  width: auto;
-  height: clamp(12.5rem, 58vw, 16rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gap);
+  align-items: end;
 }
 
 .chapitre-num {
-  margin-top: 1.6rem;
+  grid-column: 1;
+  grid-row: 1;
   color: var(--sang-vif);
 }
 
 .chapitre-titre {
-  margin-top: 0.55rem;
-  font-size: clamp(2.75rem, 13vw, 4rem);
-  line-height: 0.95;
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0.5rem;
+  font-size: clamp(2.25rem, 10vw, 3rem);
+  line-height: 0.98;
   letter-spacing: -0.015em;
   text-wrap: balance;
   -webkit-hyphens: manual;
@@ -244,64 +259,174 @@
 }
 
 .chapitre-compte {
-  margin-top: 0.7rem;
+  grid-column: 1;
+  grid-row: 3;
+  margin-top: 0.75rem;
   color: var(--blanc-doux);
 }
 
+/* Le dessin du thème, à droite du titre, sur son halo d'ombre. */
+.chapitre-embleme {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: end;
+  width: auto;
+  height: clamp(7.5rem, 32vw, 9.5rem);
+  filter: drop-shadow(0 0 1.5rem rgb(0 0 0 / 0.85));
+}
+
 .chapitre-texte {
-  align-self: stretch;
-  margin-top: 2rem;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--filet);
   font-size: 1.1875rem;
   line-height: 1.36;
-  text-align: left;
 }
 
-.chapitre-pensee {
-  align-self: stretch;
-  margin-top: 2rem;
-  text-align: left;
-}
-
+/*
+ * La frise. Au pouce, elle glisse de côté : deux planches et le bord de la
+ * suivante, à la taille des pièces de l'accueil. --planche : la largeur
+ * d'une planche ; --entre : l'écart entre deux planches.
+ */
 .chapitre-corps {
-  margin-top: 3.25rem;
+  --entre: var(--gap);
+  --planche: calc((100% - var(--entre)) / 2.15);
+  margin-top: 2.5rem;
+  margin-inline: calc(var(--gouttiere) * -1);
 }
 
-.chapitre-corps > * + * {
-  margin-top: 3.5rem;
+.chapitre-piste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--planche);
+  grid-template-rows: auto auto;
+  gap: 0.85rem var(--entre);
+  align-items: start;
+  padding-inline: var(--gouttiere);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gouttiere);
+  scrollbar-width: none;
+}
+
+.chapitre-piste::-webkit-scrollbar {
+  display: none;
+}
+
+/* Toutes les planches sur la même ligne, posées au même niveau. */
+.chapitre-piste > figure {
+  grid-row: 2;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Le titre de la paire coiffe le croquis et la peau. */
+.chapitre-piste > .bloc-titre {
+  grid-row: 1;
+  grid-column: 1 / span 2;
+}
+
+.chapitre-corps .cadre {
+  aspect-ratio: 3 / 4;
+}
+
+/* Sous chaque planche : son nom, puis l'endroit du corps. */
+.chapitre-corps .legende,
+.chapitre-corps .film-legende {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-height: 0;
+  padding-top: 0.7rem;
+}
+
+.chapitre-corps .legende-titre,
+.chapitre-corps .film-titre {
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.chapitre-corps .legende-titre[data-num]::before {
+  content: attr(data-num);
+  margin-right: 0.6em;
+  font-family: var(--font-capitales);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: var(--sang-vif);
+}
+
+.chapitre-corps .film-pause {
+  min-height: 2rem;
+  padding-left: 0;
 }
 
 .chapitre-suite {
   display: grid;
   gap: 0.6rem;
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
+}
+
+/*
+ * Téléphone : « Thème suivant » et « Tous les thèmes » deviennent deux
+ * lignes fléchées sous un filet, plus deux pavés : le seul bloc plein de la
+ * page reste l'appel au rendez-vous, juste en dessous.
+ */
+@media (max-width: 767px) {
+  .chapitre-suite {
+    gap: 0;
+    border-top: 1px solid var(--filet);
+  }
+
+  .chapitre-suite .bouton,
+  .chapitre-suite .bouton:is(:hover, :active) {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    color: var(--blanc);
+  }
+
+  .chapitre-suite .bouton + .bouton,
+  .chapitre-suite .bouton + .bouton:is(:hover, :active) {
+    color: var(--blanc-doux);
+  }
+
+  .chapitre-suite .bouton:active {
+    opacity: 0.6;
+  }
 }
 
 /* Le chapitre qu'on vient d'ouvrir : le dessin sort du flou, le reste le suit. */
 @media (prefers-reduced-motion: no-preference) {
   .themes-actifs .chapitre-tete > * {
-    animation: chapitre-arrive 1000ms var(--ease) both;
-    animation-delay: calc(var(--rang, 0) * 80ms);
+    animation: chapitre-arrive 600ms var(--ease) both;
+    animation-delay: calc(var(--rang, 0) * 50ms);
   }
 
   .themes-actifs .chapitre-embleme {
     animation-name: sortir-du-flou-embleme;
-    animation-duration: 1200ms;
+    animation-duration: 800ms;
   }
 
   .themes-actifs .chapitre-tete > :nth-child(2) {
-    --rang: 2;
+    --rang: 1;
   }
 
   .themes-actifs .chapitre-tete > :nth-child(3) {
-    --rang: 3;
+    --rang: 2;
   }
 
   .themes-actifs .chapitre-tete > :nth-child(n + 4) {
-    --rang: 4;
+    --rang: 3;
   }
 
   .themes-actifs .chapitre-corps {
-    animation: chapitre-arrive 1000ms var(--ease) 420ms both;
+    animation: chapitre-arrive 600ms var(--ease) 150ms both;
   }
 }
 
@@ -322,46 +447,54 @@
 
 @media (min-width: 768px) {
   .chapitre {
-    padding-top: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  .chapitre-titre {
+    font-size: clamp(3rem, 6vw, 3.75rem);
   }
 
   .chapitre-embleme {
-    height: clamp(16rem, 34vw, 20rem);
+    height: clamp(9.5rem, 18vw, 11rem);
   }
 
   .chapitre-texte {
-    max-width: 32em;
-    align-self: center;
-    font-size: 1.3125rem;
-  }
-
-  .chapitre-pensee {
-    max-width: 24em;
-    align-self: center;
+    max-width: 34em;
+    font-size: 1.25rem;
   }
 
   .chapitre-corps {
-    margin-top: 4.5rem;
+    --entre: clamp(1.25rem, 3vw, 2.5rem);
+    --planche: calc((100% - 2 * var(--entre)) / 2.4);
+    margin-top: 3rem;
   }
 
-  .chapitre-corps > * + * {
-    margin-top: clamp(4rem, 9vw, 6rem);
+  /* Assez de place : le nom à gauche, l'endroit du corps à droite. */
+  .chapitre-corps .legende,
+  .chapitre-corps .film-legende {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: 0.85rem;
+  }
+
+  .chapitre-corps .legende-titre,
+  .chapitre-corps .film-titre {
+    font-size: 1.25rem;
   }
 
   .chapitre-suite {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
-    margin-top: clamp(3rem, 7vw, 4.5rem);
+    margin-top: 3rem;
   }
 }
 
 /*
- * Ordinateur : tout le chapitre tient sur une seule grille de douze colonnes
- * (en-tête et corps se fondent dans .chapitre). Le dessin et le titre à
- * gauche, le texte à droite ; dessous, quatre images à la file : croquis et
- * peau, puis les films ; puis les autres pièces (une rangée incomplète reste
- * à gauche), et les boutons de thème dessous. Un chapitre à un seul film y pose
- * la phrase de Maxime à côté : aucune case vide.
+ * Ordinateur : deux colonnes, comme le formulaire et sa lettre. À gauche,
+ * la frise, qui part du bord de l'écran ; à droite, le dessin du thème, son
+ * titre et son texte, qui restent en vue pendant qu'on fait défiler.
  */
 @media (min-width: 1024px) {
   .chapitre {
@@ -369,121 +502,103 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
     align-items: start;
-    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 3vw, 2.75rem);
     padding-bottom: 0;
-    --avant-bloc: clamp(3.5rem, 6vw, 5rem);
   }
 
-  .chapitre-tete,
+  /* Deux planches et le bord de la troisième ; jamais plus hautes que l'écran. */
   .chapitre-corps {
-    display: contents;
+    --planche: min(calc((100cqi - var(--gouttiere) - 2 * var(--entre)) / 2.4), calc((100svh - var(--haut) - 12rem) * 0.75));
+    grid-column: 1 / span 8;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0 0 0 calc(var(--gouttiere) * -1);
+    container-type: inline-size;
+  }
+
+  .chapitre-suite {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+  }
+
+  .chapitre-tete {
+    position: sticky;
+    top: calc(var(--haut) + 1.5rem);
+    grid-column: 9 / -1;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: clamp(1rem, 2.5vw, 3rem);
   }
 
   .chapitre-embleme {
-    grid-column: 1 / span 2;
-    grid-row: 1 / span 4;
-    justify-self: start;
-    height: clamp(10rem, 12vw, 13rem);
-  }
-
-  .chapitre-num,
-  .chapitre-titre,
-  .chapitre-compte {
-    grid-column: 3 / span 5;
-    text-align: left;
-  }
-
-  .chapitre-num {
-    grid-row: 1;
-    margin-top: 0.4rem;
+    order: -1;
+    height: min(clamp(9rem, 12vw, 12.5rem), 24svh);
+    margin-bottom: 1.75rem;
   }
 
   .chapitre-titre {
-    grid-row: 2;
-    font-size: clamp(3.5rem, 5.6vw, 6rem);
+    margin-top: 0.6rem;
+    font-size: clamp(2.75rem, 3.5vw, 3.75rem);
+    line-height: 0.98;
   }
 
   .chapitre-compte {
-    grid-row: 3;
-  }
-
-  .chapitre-texte,
-  .chapitre-pensee {
-    grid-column: 8 / -1;
-    align-self: start;
-    max-width: none;
-    text-align: left;
+    margin-top: 0.85rem;
   }
 
   .chapitre-texte {
-    grid-row: 1 / span 3;
-    margin-top: 0.4rem;
-    font-size: 1.3125rem;
-  }
-
-  .chapitre-pensee {
-    grid-row: 4;
-    margin-top: 1.75rem;
-  }
-
-  .paire,
-  .bloc-films {
-    grid-row: 5;
-    margin-top: var(--avant-bloc);
-  }
-
-  .paire {
-    grid-column: 1 / span 6;
-  }
-
-  .bloc-films {
-    grid-column: 7 / -1;
-  }
-
-  /* Un seul film : il tient une case, la phrase de Maxime prend la suivante. */
-  .chapitre--un-film .bloc-films {
-    grid-column: 7 / span 3;
-  }
-
-  .chapitre--un-film .films {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chapitre--un-film .chapitre-pensee {
-    grid-column: 10 / -1;
-    grid-row: 5;
-    margin-top: calc(var(--avant-bloc) + 3.3rem);
-  }
-
-  .bloc-pieces {
-    grid-column: 1 / -1;
-    grid-row: 6;
-    margin-top: var(--avant-bloc);
-  }
-
-  .bloc-pieces > .bloc-titre {
-    margin-bottom: 0;
-  }
-
-  /* Quatre cases au plus par rangée ; une rangée incomplète reste à gauche. */
-  .pieces--chapitre {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 2.75rem var(--gap);
-    margin-top: 1.25rem;
-  }
-
-  .pieces--chapitre > * {
-    flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
-    min-width: 0;
-  }
-
-  /* Les boutons de thème : toujours sous les images, jamais sur le côté. */
-  .bloc-pieces .chapitre-suite {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
-    max-width: 44rem;
-    margin: var(--avant-bloc) 0 0;
+    max-width: 26em;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.38;
   }
 }
+
+/*
+ * Ordinateur, écran assez haut (js/frise.js ajoute .est-frise) : la frise
+ * défile d'elle-même vers la gauche pendant qu'on descend la page. Le
+ * chapitre s'allonge d'autant qu'elle déborde (--course) ; sur cette
+ * longueur, la frise et la colonne du titre restent collées, centrées dans
+ * l'écran entier : l'en-tête se retire en descendant, rien ne bouge alors.
+ */
+@media (min-width: 1024px) {
+  .chapitre.est-frise {
+    --scene: 100svh;
+    grid-template-rows: var(--scene) var(--course, 0px) auto;
+  }
+
+  .est-frise > .chapitre-corps,
+  .est-frise > .chapitre-tete {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / span 2;
+    align-self: start;
+    height: var(--scene);
+  }
+
+  .est-frise > .chapitre-corps {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: clip;
+  }
+
+  .est-frise .chapitre-piste {
+    width: max-content;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+
+  .est-frise > .chapitre-tete {
+    justify-content: center;
+  }
+
+  .est-frise > .chapitre-suite {
+    grid-row: 3;
+  }
+}
+

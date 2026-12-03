@@ -179,6 +179,10 @@ html.visionneuse-ouverte {
     transition: opacity 400ms var(--ease), transform 500ms var(--ease);
   }
 
+  .visionneuse-nav .fleche {
+    width: 3rem;
+  }
+
   .visionneuse-nav[disabled] {
     opacity: 0.2;
     cursor: default;

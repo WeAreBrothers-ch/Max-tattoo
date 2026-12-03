@@ -36,9 +36,10 @@
   scroll-snap-align: start;
 }
 
+/* Les flashs au pouce : une carte et le bord de la suivante, juste assez large pour son bouton. */
 .carrousel--grand {
-  --carte: 72%;
-  gap: 1.5rem;
+  --carte: max(66%, 14.25rem);
+  gap: 1.25rem;
 }
 
 /* Les flashs : des cartes de taille raisonnable, l'image à la largeur de la carte. */
@@ -69,6 +70,7 @@
 
 .carrousel--grand .planche-grande .bouton {
   margin-top: auto;
+  padding-inline: 1rem;
 }
 
 .carrousel--grand .planche-grande-pensee {
@@ -101,6 +103,33 @@
     padding-inline: 0;
     scroll-padding-inline: 0;
   }
+
+  /*
+   * Deux dessins seulement (flashs disponibles, déjà tatoués) : ils se
+   * partagent la largeur, chacun avec son dessin à gauche, son nom, ses
+   * mesures et son bouton à droite. Plus de tiers de page laissé vide.
+   */
+  :is(.carrousel--grand, .retournes):not(:has(> :nth-child(3))) {
+    --carte: calc((100% - clamp(2rem, 4vw, 4rem)) / 2);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .carrousel--grand:not(:has(> :nth-child(3))) .planche-grande {
+    display: grid;
+  }
+
+  .carrousel--grand:not(:has(> :nth-child(3))) .planche-grande .cadre {
+    margin-top: 0;
+  }
+
+  .carrousel--grand:not(:has(> :nth-child(3))) .planche-grande .planche-titre {
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 2.8vw, 3rem);
+  }
+
+  .carrousel--grand:not(:has(> :nth-child(3))) .planche-grande .bouton {
+    margin-top: 1.75rem;
+  }
 }
 
 /* Flèches et repère de position (script) : posés sous la rangée. */
@@ -121,6 +150,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Au doigt, la carte qui dépasse du bord suffit : pas de repère sous la rangée. */
+@media (hover: none) {
+  .carrousel-commandes {
+    display: none;
+  }
+}
+
 .carrousel-fleches {
   display: none;
   gap: 0.5rem;
@@ -135,6 +171,10 @@
   border: 1px solid var(--filet);
   color: var(--blanc);
   transition: opacity 300ms var(--ease);
+}
+
+.carrousel-fleche .fleche {
+  width: 1.85rem;
 }
 
 .carrousel-fleche:disabled {

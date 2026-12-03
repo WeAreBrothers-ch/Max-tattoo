@@ -41,7 +41,8 @@
 
 /* Sections : un filet de chapitre, un grand titre, une phrase. */
 .section {
-  --section-haut: 5.5rem;
+  /* Téléphone : de l'air entre deux chapitres, pour qu'un écran n'en montre qu'un. */
+  --section-haut: 6.75rem;
   padding-top: var(--section-haut);
   /* Une ancre place le filet du chapitre juste sous la barre du haut. */
   scroll-margin-top: calc(var(--haut) + 1rem - var(--section-haut));
@@ -49,7 +50,7 @@
 
 @media (min-width: 768px) {
   .section {
-    --section-haut: clamp(7rem, 14vw, 13rem);
+    --section-haut: clamp(5rem, 9vw, 8rem);
     scroll-margin-top: calc(var(--haut) - var(--section-haut));
   }
 }
@@ -90,16 +91,22 @@
 @media (min-width: 768px) {
   .section-tete {
     gap: 1.25rem;
-    margin: clamp(1.75rem, 4vw, 3rem) 0 clamp(2.5rem, 7vw, 5.5rem);
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 clamp(2rem, 4vw, 3.25rem);
   }
 
   .section-titre {
-    font-size: clamp(3.75rem, 11vw, 10rem);
-    line-height: 0.92;
+    font-size: clamp(3rem, 6.5vw, 4.5rem);
+    line-height: 0.95;
   }
 }
 
 @media (min-width: 1024px) {
+  .section-titre {
+    font-size: clamp(3.5rem, 4.8vw, 5.5rem);
+  }
+}
+
+@media (min-width: 768px) {
   .section-tete {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
@@ -116,31 +123,68 @@
   }
 }
 
-/* « Voir tout » : sur téléphone, une ligne pleine largeur, facile à toucher. */
+/*
+ * Ordinateur : le chapitre se lit comme une page de catalogue. Sur la ligne
+ * du filet, le chiffre et le nom à gauche, le lien « voir » à droite ; le
+ * titre part du bord gauche, sa phrase se pose à droite, au pied du titre.
+ * Plus rien ne reste seul au bout du chapitre.
+ */
+@media (min-width: 1024px) {
+  .section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  .section > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .section > .section-filet {
+    grid-row: 1;
+    justify-content: flex-start;
+    gap: 1.1rem;
+  }
+
+  .section-filet > :nth-child(2) {
+    flex: none;
+  }
+
+  .section > .section-suite:has(> .lien-fleche) {
+    grid-row: 1;
+    grid-column: 7 / -1;
+    justify-self: end;
+    margin: 0;
+    padding-top: 0.15rem;
+  }
+
+  .section > .section-suite:has(> .lien-fleche) .lien-fleche {
+    min-height: 2.5rem;
+  }
+}
+
+/* « Voir tout » : sous la rangée, le lien et sa flèche, sans cadre ni filet. */
 .section-suite {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 
 .section-suite .lien-fleche {
-  display: flex;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  border-top: 1px solid var(--filet);
-  border-bottom: 1px solid var(--filet);
+  gap: 0.9em;
+  min-height: 3rem;
 }
 
 @media (min-width: 768px) {
   .section-suite {
     display: flex;
     justify-content: flex-end;
-    margin-top: clamp(2.5rem, 6vw, 5rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
   }
 
   .section-suite .lien-fleche {
-    display: inline-flex;
-    justify-content: flex-start;
+    gap: 0.6em;
     min-height: 2.75rem;
-    border: 0;
   }
 }
 
@@ -283,6 +327,28 @@
 
   .a-reveler:not(.est-revele)[data-revele="titre"] {
     transform: translateY(0.3em);
+  }
+
+  /* Les grandes phrases : la phrase reste en place, ses mots sortent du flou l'un après l'autre. */
+  .a-reveler[data-revele="mots"] {
+    transition: none;
+  }
+
+  .a-reveler:not(.est-revele)[data-revele="mots"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .a-reveler[data-revele="mots"] .mot {
+    transition:
+      opacity 900ms var(--ease),
+      filter 900ms var(--ease);
+    transition-delay: calc(var(--delai, 0ms) + var(--i, 0) * 28ms);
+  }
+
+  .a-reveler:not(.est-revele)[data-revele="mots"] .mot {
+    opacity: 0;
+    filter: blur(0.16em);
   }
 }
 

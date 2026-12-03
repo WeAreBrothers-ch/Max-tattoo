@@ -56,8 +56,8 @@
 }
 
 /*
- * Films : une ou deux vidéos qui tournent seules, un mot « Pause » dessous.
- * Au-delà du téléphone, elles prennent le format 3 / 4 des photos voisines.
+ * Films : une ou deux vidéos qui tournent seules, un mot « Pause » dessous,
+ * au format 3 / 4 des photos voisines (au téléphone aussi : moins hautes).
  */
 .films {
   display: grid;
@@ -71,7 +71,7 @@
 }
 
 .film .cadre {
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 3 / 4;
 }
 
 .films--un .film .cadre {

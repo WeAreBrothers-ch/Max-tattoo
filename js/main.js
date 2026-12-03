@@ -12,6 +12,7 @@ import { initRevele } from "./revele.js";
 import { initVideos } from "./video.js";
 import { initMusique } from "./musique.js";
 import { initCarrousels } from "./carrousel.js";
+import { initFrises } from "./frise.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initMelange();
@@ -28,4 +29,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initVideos();
   initMusique();
   initCarrousels();
+  initFrises();
 });

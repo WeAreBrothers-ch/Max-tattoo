@@ -31,8 +31,9 @@
   hyphens: manual;
 }
 
+/* La flèche gravée, un peu plus courte : « rendez-vous » et elle tiennent sur une ligne à 320 px. */
 .pied-geant .fleche {
-  display: inline-block;
+  width: 2em;
   font-size: 0.75em;
   transition: transform 700ms var(--ease);
 }
@@ -71,6 +72,10 @@
   align-items: center;
   min-height: 2.75rem;
   color: var(--blanc);
+}
+
+.lien-haut {
+  gap: 0.6em;
 }
 
 @media (min-width: 1024px) {

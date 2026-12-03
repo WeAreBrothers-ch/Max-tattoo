@@ -20,8 +20,8 @@ export function initCarrousels() {
     commandes.innerHTML =
       '<span class="carrousel-compte" aria-hidden="true"></span>' +
       '<span class="carrousel-fleches">' +
-      '<button class="carrousel-fleche" type="button" data-sens="-1" aria-label="Précédent"><span aria-hidden="true">←</span></button>' +
-      '<button class="carrousel-fleche" type="button" data-sens="1" aria-label="Suivant"><span aria-hidden="true">→</span></button>' +
+      '<button class="carrousel-fleche" type="button" data-sens="-1" aria-label="Précédent"><span class="fleche fleche--gauche" aria-hidden="true">←</span></button>' +
+      '<button class="carrousel-fleche" type="button" data-sens="1" aria-label="Suivant"><span class="fleche" aria-hidden="true">→</span></button>' +
       "</span>";
     rangee.after(commandes);
 

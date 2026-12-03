@@ -229,10 +229,41 @@ p {
   min-height: 2.75rem;
 }
 
-.lien-fleche .fleche {
+/*
+ * La flèche du site : une flèche empennée gravée, dessinée à l'encre
+ * (assets/img/fleche-*.webp). Le dessin sert de masque et prend la couleur
+ * du texte : blanche sur le noir, noire sur un bouton plein. Le caractère
+ * (→ ← ↑) reste dans le HTML, caché, au cas où l'image manquerait.
+ */
+.fleche {
   display: inline-block;
-  font-family: var(--font-serif);
-  letter-spacing: 0;
+  flex: none;
+  width: 2.5em;
+  aspect-ratio: 560 / 136;
+  overflow: hidden;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-indent: 110%;
+  background-color: currentColor;
+  -webkit-mask: url("../assets/img/fleche-droite.webp") center / contain no-repeat;
+  mask: url("../assets/img/fleche-droite.webp") center / contain no-repeat;
+}
+
+.fleche--gauche {
+  -webkit-mask-image: url("../assets/img/fleche-gauche.webp");
+  mask-image: url("../assets/img/fleche-gauche.webp");
+}
+
+/* Vers le haut : la flèche debout, à la hauteur d'une ligne et demie. */
+.fleche--haut {
+  width: auto;
+  height: 1.6em;
+  aspect-ratio: 136 / 560;
+  -webkit-mask-image: url("../assets/img/fleche-haut.webp");
+  mask-image: url("../assets/img/fleche-haut.webp");
+}
+
+.lien-fleche .fleche {
   transition: transform 500ms var(--ease);
 }
 

@@ -20,36 +20,13 @@
   animation: apparaitre 1200ms var(--ease) 500ms both;
 }
 
-.ouverture-milieu {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 2rem 0 1.75rem;
-  animation: apparaitre 1200ms var(--ease) 650ms both;
-}
-
-.ouverture-devise {
-  max-width: 12.5em;
-  font-style: italic;
-  text-wrap: balance;
-  font-size: clamp(1.5rem, 6.8vw, 2.5rem);
-  line-height: 1.12;
-  -webkit-hyphens: manual;
-  hyphens: manual;
-}
-
-.ouverture-action {
-  margin-top: 1.5rem;
-}
-
 .ouverture-nom {
-  /* « Brightend » mesure 4,06 em : le mot occupe toute la largeur. */
+  /* « Brightend » mesure 4,06 em : le mot occupe toute la largeur, posé en bas de l'écran. */
   font-size: 22vw;
   font-size: calc(100cqi / 4.15);
   line-height: 0.8;
   letter-spacing: -0.02em;
-  margin: 0.08em 0 0.2em -0.035em; /* le g descend sous la ligne */
+  margin: auto 0 0.2em -0.035em; /* le g descend sous la ligne */
   white-space: nowrap;
 }
 
@@ -85,10 +62,6 @@
   .ouverture-nom {
     font-size: min(calc(100cqi / 4.15), 38svh);
   }
-
-  .ouverture-milieu {
-    padding: 1rem 0 1.25rem;
-  }
 }
 
 @keyframes apparaitre {
@@ -98,6 +71,7 @@
   }
 }
 
+/* Ordinateur : rien que le nom, en bas de l'écran. */
 @media (min-width: 1024px) {
   .ouverture {
     padding: var(--haut) var(--gouttiere) 0;
@@ -106,25 +80,6 @@
   /* L'en-tête dit déjà « Tatoueur — Suisse romande ». */
   .ouverture-haut {
     display: none;
-  }
-
-  .ouverture-milieu {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
-    align-content: end;
-    padding: 2rem 0 8vh;
-  }
-
-  .ouverture-devise {
-    grid-column: 8 / -1;
-    justify-self: end;
-    text-align: right;
-  }
-
-  .ouverture-action {
-    grid-column: 8 / -1;
-    justify-self: end;
   }
 }
 
@@ -147,29 +102,90 @@
   text-wrap: pretty;
 }
 
-/* Lettrine rubriquée, à l'encre rouge comme dans les manuscrits. */
+/* Lettrine rubriquée, à l'encre rouge comme dans les manuscrits : elle descend sur deux lignes. */
 .manifeste-texte::first-letter {
   color: var(--sang-vif);
 }
 
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .manifeste-texte::first-letter {
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+    margin-right: 0.1em;
+  }
+}
+
 @media (min-width: 768px) {
   .manifeste {
-    padding-top: clamp(5rem, 14vw, 12rem);
+    padding-top: clamp(5rem, 10vw, 8rem);
   }
 
   .manifeste-texte {
+    font-size: clamp(1.875rem, 4.2vw, 2.75rem);
+    line-height: 1.12;
+  }
+}
+
+/* Ordinateur : la phrase part du bord gauche, sur huit colonnes. */
+@media (min-width: 1024px) {
+  .manifeste-grille > .manifeste-corps {
+    grid-column: 1 / span 8;
+  }
+
+  .manifeste-texte {
+    max-width: 24em;
+    font-size: clamp(2.125rem, 2.9vw, 3rem);
     line-height: 1.1;
   }
 }
 
-/* Pièces portées et flashs : deux colonnes au pouce, quatre dès la tablette. */
+/*
+ * Pièces portées et flashs : des cartes toutes de la même taille, qu'on fait
+ * glisser. Deux et le bord de la suivante au pouce, quatre à l'ordinateur ;
+ * la même mesure que les quatre temps du processus, plus bas.
+ */
 .pieces--quatre {
   --colonnes-tablette: 4;
 }
 
+.carrousel.pieces--quatre {
+  --carte: calc((100% - var(--gap)) / 2.15);
+}
+
+/*
+ * Téléphone : sous chaque carte, le nom seul (et l'état d'un flash).
+ * L'emplacement et les mesures restent à l'ordinateur et dans les pages
+ * Tatouages et Flashs.
+ */
+@media (max-width: 767px) {
+  .carrousel.pieces--quatre .legende-lieu,
+  .carrousel.pieces--quatre .planche-infos > :not(.planche-etat) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .carrousel.pieces--quatre {
+    --carte: calc((100% - 3 * var(--gap)) / 3.4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .carrousel.pieces--quatre {
+    --carte: calc((100% - 4 * var(--gap)) / 4.35);
+  }
+
+  /* Quatre cartes seulement : elles tiennent la largeur, comme les quatre temps du processus. */
+  .carrousel.pieces--quatre:not(:has(> :nth-child(5))) {
+    --carte: calc((100% - 3 * var(--gap)) / 4);
+  }
+}
+
 /*
  * Du carnet à la peau : les quatre temps, deux par deux au téléphone, côte
- * à côte comme une frise dès la tablette ; chacun avec son mot et sa phrase.
+ * à côte dès la tablette. Sous chaque image, sur un filet, le chiffre rouge
+ * et le mot, la phrase alignée sous le mot. À la souris, le temps qu'on
+ * survole reste en lumière, les trois autres s'effacent.
  */
 .etapes {
   display: grid;
@@ -183,10 +199,11 @@
 
 .etape-tete {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--filet);
 }
 
 .etape-titre {
@@ -195,11 +212,15 @@
 }
 
 .etape-num {
+  order: -1;
+  flex: none;
+  min-width: 1.75rem;
   color: var(--sang-vif);
 }
 
 .etape p {
   margin-top: 0.3rem;
+  padding-left: 2.35rem;
   font-size: 1rem;
   line-height: 1.3;
   color: var(--blanc-doux);
@@ -208,7 +229,7 @@
 @media (min-width: 768px) {
   .etapes {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gap);
+    gap: clamp(1rem, 2vw, 2rem);
   }
 
   .etape-titre {
@@ -223,15 +244,25 @@
 
 @media (min-width: 1024px) {
   .etape-titre {
-    font-size: 1.875rem;
+    font-size: 1.75rem;
   }
 
   .etape p {
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
   }
 }
 
-/* Studio : le portrait sous un plein cintre, les mots à côté (ou dessous). */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .etape .oeuvre {
+    transition: opacity 400ms var(--ease);
+  }
+
+  .etapes:has(.oeuvre:hover) .oeuvre:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+/* Studio : le portrait sous un plein cintre, les mots à côté (ou dessous), en grand. */
 .atelier-texte {
   display: grid;
   gap: 1.25rem;
@@ -239,16 +270,18 @@
 }
 
 .atelier-phrase {
-  font-size: clamp(1.75rem, 7.2vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 8.6vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   -webkit-hyphens: manual;
   hyphens: manual;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .atelier-texte p:not(.atelier-phrase) {
-  max-width: 28em;
+  max-width: 26em;
+  font-size: 1.1875rem;
+  line-height: 1.35;
 }
 
 @media (min-width: 768px) {
@@ -257,6 +290,32 @@
   }
 
   .atelier-phrase {
-    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+  }
+
+  .atelier-texte p:not(.atelier-phrase) {
+    font-size: 1.3125rem;
+  }
+
+  /* Les mots se posent au pied du portrait, sur la même ligne que lui. */
+  .grille > .atelier-texte {
+    align-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .atelier-texte {
+    gap: 1.75rem;
+  }
+
+  .atelier-phrase {
+    font-size: clamp(2.75rem, 4.3vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .atelier-texte p:not(.atelier-phrase) {
+    font-size: clamp(1.375rem, 1.6vw, 1.625rem);
+    line-height: 1.3;
   }
 }

@@ -341,8 +341,8 @@ function construireVisionneuse() {
     </div>
     <div class="visionneuse-bande"></div>
     <p class="visionneuse-aide cap" aria-hidden="true">Glisser vers le bas pour fermer</p>
-    <button class="visionneuse-nav visionneuse-prec" type="button" aria-label="Œuvre précédente">←</button>
-    <button class="visionneuse-nav visionneuse-suiv" type="button" aria-label="Œuvre suivante">→</button>`;
+    <button class="visionneuse-nav visionneuse-prec" type="button" aria-label="Œuvre précédente"><span class="fleche fleche--gauche" aria-hidden="true">←</span></button>
+    <button class="visionneuse-nav visionneuse-suiv" type="button" aria-label="Œuvre suivante"><span class="fleche" aria-hidden="true">→</span></button>`;
   return dialog;
 }
 

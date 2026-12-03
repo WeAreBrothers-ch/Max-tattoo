@@ -5,6 +5,7 @@
  * Une image n'est dévoilée qu'une fois chargée (ou au plus tard après
  * REVELE_ATTENTE_MS), pour ne jamais découvrir un cadre vide.
  * Les éléments qui entrent ensemble se suivent de près (--delai).
+ * Les grandes phrases (data-revele="mots") apparaissent mot à mot.
  */
 
 const REVELE_PAS_MS = 90;
@@ -50,6 +51,9 @@ export function initRevele() {
   const basEcran = window.innerHeight;
   elements.forEach((element) => {
     if (element.getBoundingClientRect().top > basEcran) {
+      if (element instanceof HTMLElement && element.dataset.revele === "mots") {
+        decouperMots(element);
+      }
       element.classList.add("a-reveler");
       observateur.observe(element);
     }
@@ -80,4 +84,40 @@ function imagesPretes(element) {
   );
   const delai = new Promise((resolve) => window.setTimeout(resolve, REVELE_ATTENTE_MS));
   return Promise.race([chargees, delai]).then(() => undefined);
+}
+
+/**
+ * Coupe le texte d'un élément en mots (<span class="mot">), numérotés (--i)
+ * pour sortir du flou l'un après l'autre. Les espaces restent des espaces
+ * entre les mots : la phrase se coupe aux mêmes endroits et se lit pareil ;
+ * l'espace insécable reste collé à son mot.
+ * @param {HTMLElement} element
+ */
+function decouperMots(element) {
+  const marcheur = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  /** @type {Text[]} */
+  const textes = [];
+  while (marcheur.nextNode()) {
+    textes.push(/** @type {Text} */ (marcheur.currentNode));
+  }
+  let rang = 0;
+  textes.forEach((texte) => {
+    const fragment = document.createDocumentFragment();
+    (texte.textContent || "").split(/([ \t\n\r]+)/).forEach((morceau) => {
+      if (morceau === "") {
+        return;
+      }
+      if (/^[ \t\n\r]+$/.test(morceau)) {
+        fragment.append(" ");
+        return;
+      }
+      const mot = document.createElement("span");
+      mot.className = "mot";
+      mot.style.setProperty("--i", String(rang));
+      mot.textContent = morceau;
+      fragment.append(mot);
+      rang += 1;
+    });
+    texte.replaceWith(fragment);
+  });
 }

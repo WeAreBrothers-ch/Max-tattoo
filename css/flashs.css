@@ -6,89 +6,115 @@
  */
 
 /*
- * Les deux parties, comme une table des matières : une ligne fine au-dessus
- * et sous chacune, le chiffre en rouge, le nom, le nombre de dessins. Celle
- * où l'on est passe au blanc, avec un losange rouge ; l'autre s'éteint.
- * Rien de collé, rien d'encadré : la gravure du fond reste visible.
+ * Les deux parties, côte à côte comme deux onglets : le chiffre rouge et le
+ * nombre de dessins sur une ligne, le nom dessous. Celle où l'on est est en
+ * pleine lumière, soulignée de blanc sur le filet ; l'autre reste dans
+ * l'ombre. Rien d'encadré : la gravure du fond reste visible.
  */
 .onglets-flashs {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
   margin-top: 1.75rem;
-  border-top: 1px solid var(--filet);
   counter-reset: onglet;
 }
 
 .onglet-flashs {
   position: relative;
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "num compte"
+    "nom nom";
   align-items: baseline;
-  column-gap: 0.25rem;
-  min-height: 3.5rem;
-  padding: 1rem 0 0.9rem;
+  row-gap: 0.5rem;
+  padding: 0.85rem 0 1rem;
+  border-top: 1px solid var(--filet);
   border-bottom: 1px solid var(--filet);
-  color: var(--blanc-doux);
-  font-size: 1.5rem;
-  line-height: 1.1;
+  color: rgb(244 241 235 / 0.4);
   counter-increment: onglet;
-  transition: color 400ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 300ms var(--ease);
 }
 
 .onglet-flashs::before {
   content: counter(onglet, upper-roman);
-  color: var(--sang-vif);
+  grid-area: num;
   font-family: var(--font-capitales);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
+  transition: color 300ms var(--ease);
 }
 
-.onglet-flashs[aria-current="true"] {
-  color: var(--blanc);
-}
-
-.onglet-flashs[aria-current="true"]::after {
-  content: "";
-  position: absolute;
-  right: 0.15rem;
-  top: 50%;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-top: -0.2rem;
-  background: var(--sang-vif);
-  rotate: 45deg;
+.onglet-flashs-nom {
+  grid-area: nom;
+  font-size: 1.375rem;
+  line-height: 1.05;
 }
 
 .onglet-flashs-compte {
-  margin-right: 1.5rem;
-  color: var(--blanc-doux);
-  font-size: 0.875rem;
+  grid-area: compte;
+  justify-self: end;
+  font-size: 0.8125rem;
 }
 
 .onglet-flashs-compte::after {
   content: " dessins";
 }
 
+/* La partie ouverte : pleine lumière, le chiffre rouge, un trait blanc sur le filet. */
+.onglet-flashs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  border-top: 1px solid var(--blanc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.onglet-flashs[aria-current="true"] {
+  color: var(--blanc);
+}
+
+.onglet-flashs[aria-current="true"]::before {
+  color: var(--sang-vif);
+}
+
+.onglet-flashs[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
 .onglet-flashs:active {
   opacity: 0.6;
 }
 
-@media (min-width: 1024px) {
-  .onglets-flashs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--gap);
-    margin-top: clamp(1.5rem, 4vw, 3rem);
-    border-top: 0;
-  }
-
-  .onglet-flashs {
-    border-top: 1px solid var(--filet);
+@media (min-width: 768px) {
+  .onglet-flashs-nom {
     font-size: 1.75rem;
   }
 }
 
+@media (min-width: 1024px) {
+  .onglets-flashs {
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .onglet-flashs {
+    row-gap: 0.65rem;
+    padding: 1rem 0 1.25rem;
+  }
+
+  .onglet-flashs-nom {
+    font-size: clamp(2rem, 2.6vw, 2.5rem);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .onglet-flashs:hover {
-    color: var(--blanc);
+  .onglet-flashs:not([aria-current="true"]):hover {
+    color: var(--blanc-doux);
   }
 }
 
@@ -180,6 +206,22 @@
 
 .planche-grande .bouton {
   margin-top: 1.5rem;
+}
+
+/*
+ * Téléphone : la carte réduite au dessin, à son nom, à ses mesures et au
+ * bouton. « Flash n° … — Disponible », l'onglet ouvert le dit déjà ; « Un seul
+ * exemplaire », la phrase d'en-tête aussi. Tout reste à l'ordinateur.
+ */
+@media (max-width: 767px) {
+  .planche-grande-haut,
+  .planche-grande .planche-infos > :nth-child(2) {
+    display: none;
+  }
+
+  .carrousel--grand .planche-grande .planche-grande-haut + .cadre {
+    margin-top: 0;
+  }
 }
 
 @media (min-width: 768px) {

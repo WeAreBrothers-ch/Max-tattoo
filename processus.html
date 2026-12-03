@@ -95,17 +95,17 @@
           <img class="scene-media" data-media="encre" src="assets/img/fl-serpent.jpg" alt="L'encre : le dessin du serpent et de la main repris à l'encre noire, à taille réelle" loading="lazy" decoding="async" width="660" height="880" draggable="false" />
           <video class="scene-media" data-media="seance" muted loop playsinline preload="none" poster="assets/video/v-seance-2.jpg" aria-label="La séance : les ombres posées par petites hachures, en vidéo"><source src="assets/video/v-seance-2.mp4" type="video/mp4" /></video>
           <img class="scene-media photo" data-media="apres" src="assets/img/tt-serpent.jpg" alt="Après : le serpent et la main tatoués sur une cuisse, cicatrisés" loading="lazy" decoding="async" width="675" height="900" draggable="false" />
-          <span class="scene-compteur cap" aria-hidden="true" data-scene-compteur>I / IV</span>
-          <button class="scene-fleche scene-fleche--prec" type="button" aria-label="Temps précédent" data-scene-prec hidden><span aria-hidden="true">←</span></button>
-          <button class="scene-fleche scene-fleche--suiv" type="button" aria-label="Temps suivant" data-scene-suiv hidden><span aria-hidden="true">→</span></button>
         </div>
         <nav class="scene-etapes" aria-label="Les quatre temps du dessin">
-          <a class="scene-etape" href="#carnet" data-etape-lien="carnet"><span class="scene-etape-trait" aria-hidden="true"></span><span class="scene-etape-num cap">I</span><span class="scene-etape-nom">Carnet</span></a>
-          <a class="scene-etape" href="#encre" data-etape-lien="encre"><span class="scene-etape-trait" aria-hidden="true"></span><span class="scene-etape-num cap">II</span><span class="scene-etape-nom">Encre</span></a>
-          <a class="scene-etape" href="#seance" data-etape-lien="seance"><span class="scene-etape-trait" aria-hidden="true"></span><span class="scene-etape-num cap">III</span><span class="scene-etape-nom">Séance</span></a>
-          <a class="scene-etape" href="#apres" data-etape-lien="apres"><span class="scene-etape-trait" aria-hidden="true"></span><span class="scene-etape-num cap">IV</span><span class="scene-etape-nom">Après</span></a>
+          <a class="scene-etape" href="#carnet" data-etape-lien="carnet"><span class="scene-etape-num cap">I</span><span class="scene-etape-nom">Carnet</span></a>
+          <a class="scene-etape" href="#encre" data-etape-lien="encre"><span class="scene-etape-num cap">II</span><span class="scene-etape-nom">Encre</span></a>
+          <a class="scene-etape" href="#seance" data-etape-lien="seance"><span class="scene-etape-num cap">III</span><span class="scene-etape-nom">Séance</span></a>
+          <a class="scene-etape" href="#apres" data-etape-lien="apres"><span class="scene-etape-num cap">IV</span><span class="scene-etape-nom">Après</span></a>
         </nav>
-        <p class="scene-aide cap" hidden>Touchez une étape ou glissez l'image</p>
+        <div class="scene-suite" data-scene-suite hidden>
+          <a class="bouton scene-prec" href="#carnet" aria-label="Étape précédente" data-scene-prec><span class="fleche fleche--gauche" aria-hidden="true">←</span></a>
+          <a class="bouton bouton--plein bouton--large cap" href="#encre" data-scene-suiv><span data-scene-suiv-nom>Étape suivante&nbsp;: L'encre</span><span class="fleche" aria-hidden="true">→</span></a>
+        </div>
       </div>
 
       <div class="doc">
@@ -180,7 +180,6 @@
           </div>
           <nav class="etape-doc-suite" aria-label="Étapes voisines">
             <a class="bouton bouton--plein bouton--large cap" href="#seance" data-etape-lien="seance"><span>Étape suivante&nbsp;: La séance</span><span class="fleche" aria-hidden="true">→</span></a>
-            <a class="bouton bouton--large cap" href="#carnet" data-etape-lien="carnet"><span>Étape précédente&nbsp;: Le carnet</span><span class="fleche" aria-hidden="true">←</span></a>
           </nav>
         </article>
 
@@ -212,7 +211,6 @@
           </div>
           <nav class="etape-doc-suite" aria-label="Étapes voisines">
             <a class="bouton bouton--plein bouton--large cap" href="#apres" data-etape-lien="apres"><span>Étape suivante&nbsp;: Après</span><span class="fleche" aria-hidden="true">→</span></a>
-            <a class="bouton bouton--large cap" href="#encre" data-etape-lien="encre"><span>Étape précédente&nbsp;: L'encre</span><span class="fleche" aria-hidden="true">←</span></a>
           </nav>
         </article>
 
@@ -243,10 +241,6 @@
               </figure>
             </div>
           </div>
-          <nav class="etape-doc-suite" aria-label="Étapes voisines">
-            <a class="bouton bouton--plein bouton--large cap" href="rendez-vous.html"><span>Prendre rendez-vous</span><span class="fleche" aria-hidden="true">→</span></a>
-            <a class="bouton bouton--large cap" href="#seance" data-etape-lien="seance"><span>Étape précédente&nbsp;: La séance</span><span class="fleche" aria-hidden="true">←</span></a>
-          </nav>
         </article>
       </div>
     </div>
@@ -255,12 +249,12 @@
   <footer class="pied contenu voile">
     <div class="pied-appel">
       <p class="cap">Un dessin vous attend&nbsp;?</p>
-      <a class="pied-geant" href="rendez-vous.html">Prendre <span class="insecable">rendez-vous&nbsp;<span class="fleche" aria-hidden="true">→</span></span></a>
+      <a class="pied-geant" href="rendez-vous.html#message">Prendre <span class="insecable">rendez-vous&nbsp;<span class="fleche" aria-hidden="true">→</span></span></a>
     </div>
     <div class="pied-bas cap">
       <span>© 2026 Maxime, tatoueur · Photos&nbsp;: Nella Stücker</span>
       <span class="pied-liens"><a href="#" data-a-completer="instagram">Instagram</a><a href="#" data-a-completer="e-mail">E-mail</a></span>
-      <a href="#top">Haut de page ↑</a>
+      <a class="lien-haut" href="#top">Haut de page <span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
     </div>
   </footer>
 

@@ -1,18 +1,20 @@
 /*
- * Rendez-vous : les canaux, puis le formulaire (js/composeur.js) : champs à
- * filet sur fond noir, un seul bouton qui ouvre WhatsApp avec le message déjà
- * écrit. Sans script, la liste de ce qu'il faut écrire reste à sa place.
+ * Rendez-vous : le formulaire (js/composeur.js), écrit comme une lettre à
+ * remplir. Chaque champ est une ligne à compléter sous son nom en petites
+ * capitales ; les jours se cochent d'un losange rouge, comme la page en cours
+ * dans le menu. À côté, le message se compose sur une carte noire, sous un
+ * filet. Sans script, la liste de ce qu'il faut écrire reste à sa place.
  */
 
 .formulaire {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
   max-width: 40rem;
 }
 
 .champ {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.35rem;
   align-content: start;
   min-width: 0;
 }
@@ -23,6 +25,13 @@
   font-size: 1rem;
   letter-spacing: 0.08em;
   color: var(--blanc-doux);
+  transition: color 300ms var(--ease);
+}
+
+/* Le nom du champ s'éclaire pendant qu'on l'écrit. */
+.champ:focus-within > label,
+.champ:focus-within > legend {
+  color: var(--blanc);
 }
 
 .champ-facultatif {
@@ -33,34 +42,41 @@
 
 .champs-paire {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
+/* Une ligne à compléter : pas de case, seulement le filet dessous. */
 .formulaire :is(input[type="text"], input[type="email"], select, textarea) {
   width: 100%;
   min-height: 3rem;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--filet);
+  padding: 0.3rem 0 0.45rem;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
   border-radius: 0;
-  background-color: rgb(0 0 0 / 0.55);
+  background-color: transparent;
   color: var(--blanc);
   font: inherit;
-  font-size: 1.125rem;
-  transition: border-color 300ms var(--ease), background-color 300ms var(--ease);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  /* Le même voile d'ombre que le reste du texte : la saisie reste nette sur la gravure. */
+  text-shadow: inherit;
+  box-shadow: 0 1px 0 transparent;
+  transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease);
 }
 
 .formulaire textarea {
   display: block;
+  min-height: 5.75rem;
   line-height: 1.4;
   resize: vertical;
 }
 
 .formulaire select {
-  padding-right: 2.5rem;
+  padding-right: 2rem;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 1.2rem) 50%, calc(100% - 0.9rem) 50%;
+  background-position: calc(100% - 0.6rem) 55%, calc(100% - 0.3rem) 55%;
   background-size: 0.3rem 0.3rem;
   background-repeat: no-repeat;
   -webkit-appearance: none;
@@ -75,18 +91,36 @@
 
 .formulaire ::placeholder {
   color: var(--blanc-doux);
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
+/* La ligne s'épaissit d'un trait clair quand on y écrit ; rouge si elle est mal remplie. */
 .formulaire :is(input, select, textarea):focus {
-  border-color: var(--sang-vif);
+  border-color: var(--blanc);
+  box-shadow: 0 1px 0 var(--blanc);
   outline: none;
 }
 
 .formulaire :is(input, select, textarea):user-invalid {
   border-color: var(--sang-vif);
+  box-shadow: 0 1px 0 var(--sang-vif);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .formulaire :is(input[type="text"], input[type="email"], select, textarea):hover:not(:focus) {
+    border-color: rgba(244, 241, 235, 0.5);
+  }
+}
+
+/* La ligne libre (« Autre endroit… ») se glisse sous son choix. */
+.champ-libre {
+  margin-top: 0.35rem;
+}
+
+/*
+ * Jours : cinq mots sur une ligne. Choisi, le jour passe au blanc et son
+ * losange se remplit de rouge.
+ */
 .champ-jours {
   min-width: 0;
   padding: 0;
@@ -94,14 +128,14 @@
 }
 
 .champ-jours legend {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
   padding: 0;
 }
 
 .jours {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.35rem;
+  border-bottom: 1px solid var(--filet);
 }
 
 .jour {
@@ -123,61 +157,123 @@
 .jour span {
   display: flex;
   flex: 1;
-  justify-content: center;
   align-items: center;
+  gap: 0.55em;
   min-height: 3rem;
-  border: 1px solid var(--filet);
-  font-family: var(--font-capitales);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease);
+  color: var(--blanc-doux);
+  font-size: 1.0625rem;
+  line-height: 1;
+  transition: color 300ms var(--ease);
+}
+
+@media (min-width: 400px) {
+  .jour span {
+    font-size: 1.1875rem;
+  }
+}
+
+.jour span::before {
+  content: "";
+  flex: none;
+  width: 0.36em;
+  height: 0.36em;
+  border: 1px solid currentColor;
+  rotate: 45deg;
+  transition: background-color 300ms var(--ease), border-color 300ms var(--ease), scale 300ms var(--ease);
 }
 
 .jour input:checked + span {
-  border-color: var(--blanc);
-  background: var(--blanc);
-  color: var(--noir);
+  color: var(--blanc);
+}
+
+.jour input:checked + span::before {
+  border-color: var(--sang-vif);
+  background: var(--sang-vif);
+  scale: 1.2;
 }
 
 .jour input:focus-visible + span {
-  outline: 1px solid var(--sang-vif);
+  outline: 1px solid var(--blanc);
   outline-offset: 2px;
+}
+
+.jour:active span {
+  opacity: 0.6;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .jour:hover input:not(:checked) + span {
-    border-color: var(--blanc);
+    color: var(--blanc);
   }
 }
 
 /*
- * Barre d'envoi : le canal se change ici aussi (trois choix collés), puis un
- * seul bouton, au nom du canal choisi.
+ * Barre d'envoi : le canal se choisit en trois cases jointes, à angles droits
+ * comme les boutons ; la case choisie s'éclaire. Puis un seul bouton, au nom
+ * du canal choisi.
  */
 .formulaire-envoi {
   display: grid;
   gap: 1rem;
   min-width: 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--filet);
+  margin-top: 0.5rem;
 }
 
 .envoi-choix {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .envoi-label {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
+  margin-bottom: 0.6rem;
   color: var(--blanc-doux);
 }
 
-.envoi-option {
-  min-height: 2.75rem;
-  padding: 0 1rem 0 0.8rem;
-  font-size: 1.0625rem;
+.formulaire .envoi-option {
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin-left: -1px;
+  padding: 0 0.25rem;
+  border: 1px solid var(--filet);
+  border-radius: 0;
+  background: transparent;
+  color: var(--blanc-doux);
+  font-size: 1rem;
+}
+
+@media (min-width: 400px) {
+  .formulaire .envoi-option {
+    gap: 0.55rem;
+    padding: 0 0.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+.formulaire .envoi-option:first-of-type {
+  margin-left: 0;
+}
+
+.formulaire .envoi-option[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--blanc);
+  background: rgba(244, 241, 235, 0.08);
+  color: var(--blanc);
+  text-shadow: inherit;
+}
+
+.formulaire .envoi-option .canal-icone {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .formulaire .envoi-option:hover {
+    color: var(--blanc);
+  }
 }
 
 .envoi-bouton {
@@ -185,12 +281,22 @@
   font-size: 1.125rem;
 }
 
-/* L'aperçu : le message tel qu'il partira, sur papier sombre. */
+/* Téléphone : pas de lettre, le formulaire seul ; le message part rédigé sur WhatsApp. */
+@media (max-width: 767px) {
+  .apercu {
+    display: none;
+  }
+}
+
+/*
+ * L'aperçu : le message tel qu'il partira, sur une carte noire bordée d'un
+ * filet ; le canal en rouge dans sa tête.
+ */
 .apercu {
   align-self: start;
-  padding: 1.25rem;
+  padding: 1.35rem 1.25rem 1.6rem;
   border: 1px solid var(--filet);
-  background: rgb(0 0 0 / 0.55);
+  background: rgb(0 0 0 / 0.62);
 }
 
 .apercu-titre {
@@ -213,7 +319,7 @@
 
 .apercu-texte {
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -221,11 +327,10 @@
 
 .demande {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
 .formulaire-note {
-  margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.35;
   color: var(--blanc-doux);
@@ -234,27 +339,63 @@
 @media (min-width: 768px) {
   .champs-paire {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
-  }
-}
-
-/* Ordinateur : le formulaire à gauche, l'aperçu du message qui le suit à droite. */
-@media (min-width: 1024px) {
-  .formulaire {
-    gap: 1.75rem;
+    gap: 2rem clamp(1.25rem, 3vw, 2.5rem);
   }
 
   .demande {
-    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
-    column-gap: clamp(3rem, 6vw, 7rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    column-gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
   }
 
   .apercu {
     position: sticky;
-    top: 6rem;
-    max-width: 32rem;
-    justify-self: end;
-    width: 100%;
+    top: calc(var(--haut) + 1.5rem);
+  }
+}
+
+/*
+ * Ordinateur : deux colonnes, sans rien au milieu. À gauche, le formulaire
+ * sur sept colonnes, les champs courts deux par deux ; à droite, la carte
+ * du message, qui reste en vue pendant qu'on écrit.
+ */
+@media (min-width: 1024px) {
+  .demande {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .formulaire {
+    grid-column: 1 / span 7;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 2.5vw, 2.5rem);
+    max-width: none;
+  }
+
+  .formulaire > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Le prénom et l'adresse (ou le compte) sur une même ligne, quand le canal en demande une. */
+  .formulaire:has(> [data-si-canal]:not([hidden])) > .champ:first-child {
+    grid-column: 1;
+  }
+
+  .formulaire > [data-si-canal] {
+    grid-column: 2;
+  }
+
+  .formulaire-envoi {
+    margin-top: 0.75rem;
+  }
+
+  .apercu {
+    grid-column: 9 / -1;
+    top: calc(var(--haut) + 2rem);
+    padding: 1.75rem 1.6rem 2rem;
+  }
+
+  .apercu-texte {
+    font-size: 1.25rem;
   }
 }
