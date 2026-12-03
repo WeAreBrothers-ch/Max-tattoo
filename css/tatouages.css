@@ -70,7 +70,6 @@
 @keyframes theme-arrive {
   from {
     opacity: 0;
-    filter: blur(6px);
     transform: translateY(1rem);
   }
 }
@@ -401,7 +400,7 @@
   }
 }
 
-/* Le chapitre qu'on vient d'ouvrir : le dessin sort du flou, le reste le suit. */
+/* Le chapitre qu'on vient d'ouvrir : le dessin apparaît en fondu, le reste le suit. */
 @media (prefers-reduced-motion: no-preference) {
   .themes-actifs .chapitre-tete > * {
     animation: chapitre-arrive 600ms var(--ease) both;
@@ -437,11 +436,14 @@
   }
 }
 
+/*
+ * Le dessin arrive en fondu, sans flou : un flou animé contre son ombre
+ * (drop-shadow) pouvait rester figé sur Safari, le dessin restait brouillé.
+ */
 @keyframes sortir-du-flou-embleme {
   from {
     opacity: 0;
-    filter: blur(12px);
-    transform: scale(0.94);
+    transform: scale(0.96);
   }
 }
 

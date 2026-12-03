@@ -57,6 +57,30 @@
   }
 }
 
+/*
+ * Téléphone et tablette : la couverture couvre tout l'écran, même sous la
+ * barre flottante du navigateur (Safari), pour que rien de la suite n'y
+ * dépasse ; le nom reste posé au-dessus de cette barre (100lvh − 100svh :
+ * la hauteur des barres du navigateur).
+ */
+@media (max-width: 1023px) {
+  @supports (height: 100lvh) {
+    .ouverture {
+      min-height: 100lvh;
+      padding-bottom: calc(var(--bas) + 1rem + (100lvh - 100svh));
+    }
+  }
+}
+
+/* Téléphone debout : le nom déborde dans les marges, presque d'un bord à l'autre. */
+@media (max-width: 767px) and (orientation: portrait) {
+  /* L'encre du mot mesure 4,04 em (le B commence à 0,04 em) : 0,75 rem de chaque côté. */
+  .ouverture-nom {
+    font-size: calc((100cqi + 2 * var(--gouttiere) - 1.5rem) / 4.04);
+    margin-left: calc(0.75rem - var(--gouttiere) - 0.04em);
+  }
+}
+
 /* Téléphone à l'horizontale : le nom tient au-dessus de la barre. */
 @media (orientation: landscape) and (max-height: 540px) {
   .ouverture-nom {

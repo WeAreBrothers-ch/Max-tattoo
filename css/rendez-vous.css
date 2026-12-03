@@ -281,10 +281,94 @@
   font-size: 1.125rem;
 }
 
-/* Téléphone : pas de lettre, le formulaire seul ; le message part rédigé sur WhatsApp. */
+/*
+ * Téléphone : pas de lettre, le formulaire seul ; le message part rédigé sur
+ * WhatsApp. Le formulaire devient une fiche, comme un bon de commande : chaque
+ * champ est une case bordée d'un filet, jointe aux autres, son nom en petites
+ * capitales en haut de la case ; toute la case se touche. Quand on y écrit,
+ * la case s'éclaire et la ligne se trace en blanc (en rouge si elle est mal
+ * remplie). L'envoi (les trois canaux joints, le bouton) reste sous la fiche.
+ */
 @media (max-width: 767px) {
   .apercu {
     display: none;
+  }
+
+  .formulaire {
+    gap: 0;
+  }
+
+  .champs-paire {
+    display: contents;
+  }
+
+  .formulaire .champ {
+    gap: 0.1rem;
+    padding: 0.8rem 0.9rem 0.3rem;
+    border: 1px solid var(--filet);
+    border-bottom: 0;
+    transition: background-color 300ms var(--ease);
+  }
+
+  .formulaire .champ:has(+ .formulaire-envoi) {
+    border-bottom: 1px solid var(--filet);
+  }
+
+  .formulaire .champ:focus-within {
+    background: rgb(244 241 235 / 0.05);
+  }
+
+  .formulaire .champ :is(input[type="text"], input[type="email"], select, textarea) {
+    min-height: 2.75rem;
+    padding: 0.15rem 0 0.4rem;
+    border-bottom-color: transparent;
+    font-size: 1.25rem;
+  }
+
+  /* Petits téléphones (360 px) : « Réserver le flash « Dague et roses » » tient sur sa ligne. */
+  @media (max-width: 389px) {
+    .formulaire .champ :is(input[type="text"], input[type="email"], select, textarea) {
+      font-size: 1.1875rem;
+    }
+  }
+
+  .formulaire .champ select {
+    padding-right: 1.5rem;
+    background-position: calc(100% - 0.45rem) 55%, calc(100% - 0.15rem) 55%;
+  }
+
+  .formulaire .champ textarea {
+    min-height: 5rem;
+    resize: none;
+  }
+
+  /* « Autre endroit… » : la ligne libre garde son filet, sous le choix. */
+  .formulaire .champ .champ-libre {
+    border-bottom-color: var(--filet);
+  }
+
+  .formulaire .champ :is(input, select, textarea):focus {
+    border-bottom-color: var(--blanc);
+  }
+
+  .formulaire .champ :is(input, select, textarea):user-invalid {
+    border-bottom-color: var(--sang-vif);
+  }
+
+  /* Le nom des jours dans la case, pas posé sur son bord. */
+  .formulaire .champ-jours legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .formulaire .champ-jours .jours {
+    clear: both;
+    border-bottom: 0;
+  }
+
+  .formulaire-envoi {
+    margin-top: 2rem;
   }
 }
 
