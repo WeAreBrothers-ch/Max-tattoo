@@ -170,6 +170,19 @@
   margin-top: 1.25rem;
 }
 
+/* Téléphone : les liens « voir tout » restent de simples mots soulignés, sans flèche. */
+@media (max-width: 767px) {
+  .section-suite .lien-fleche .fleche {
+    display: none;
+  }
+
+  .section-suite .lien-fleche {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+}
+
 .section-suite .lien-fleche {
   gap: 0.9em;
   min-height: 3rem;

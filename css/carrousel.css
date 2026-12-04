@@ -151,7 +151,7 @@
 }
 
 /* Au doigt, la carte qui dépasse du bord suffit : pas de repère sous la rangée. */
-@media (hover: none) {
+@media (hover: none), (max-width: 767px) {
   .carrousel-commandes {
     display: none;
   }

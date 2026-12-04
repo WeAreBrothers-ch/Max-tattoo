@@ -47,6 +47,12 @@ export function creerCouche(nom, fermer) {
       }
       active = false;
       destination = url;
+      // La page suivante doit s'ouvrir en haut, pas là où l'on était (voir main.js).
+      try {
+        window.sessionStorage.setItem("arriver-en-haut", "1");
+      } catch {
+        // Stockage refusé (navigation privée) : rien de plus à faire.
+      }
       history.back();
       return true;
     },

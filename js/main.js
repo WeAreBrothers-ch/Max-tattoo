@@ -14,6 +14,33 @@ import { initMusique } from "./musique.js";
 import { initCarrousels } from "./carrousel.js";
 import { initFrises } from "./frise.js";
 
+/*
+ * Une page ouverte depuis le menu s'ouvre en haut : le menu repasse par
+ * l'historique avant de partir (js/couche.js), et certains navigateurs
+ * rendaient alors la position de la page quittée.
+ */
+let arriverEnHaut = false;
+try {
+  arriverEnHaut = window.sessionStorage.getItem("arriver-en-haut") === "1";
+  window.sessionStorage.removeItem("arriver-en-haut");
+} catch {
+  // Stockage refusé : la page s'ouvre comme le navigateur le décide.
+}
+if (arriverEnHaut && !window.location.hash) {
+  history.scrollRestoration = "manual";
+  const enHaut = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  enHaut();
+  document.addEventListener("DOMContentLoaded", enHaut);
+  window.addEventListener("pageshow", enHaut, { once: true });
+  window.addEventListener("load", () => {
+    enHaut();
+    requestAnimationFrame(() => {
+      enHaut();
+      history.scrollRestoration = "auto";
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initMelange();
   initThemes();
