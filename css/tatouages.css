@@ -270,19 +270,10 @@
   grid-row: 1 / span 3;
   justify-self: end;
   width: auto;
-  height: clamp(7.5rem, 32vw, 9.5rem);
+  height: clamp(5.5rem, 24vw, 7rem);
   filter: drop-shadow(0 0 1.5rem rgb(0 0 0 / 0.85));
 }
 
-.chapitre-texte {
-  grid-column: 1 / -1;
-  grid-row: 4;
-  margin-top: 1.5rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--filet);
-  font-size: 1.1875rem;
-  line-height: 1.36;
-}
 
 /*
  * La frise. Au pouce, elle glisse de côté : deux planches et le bord de la
@@ -291,8 +282,8 @@
  */
 .chapitre-corps {
   --entre: var(--gap);
-  --planche: calc((100% - var(--entre)) / 2.15);
-  margin-top: 2.5rem;
+  --planche: calc((100% - var(--entre)) / 1.6);
+  margin-top: 1.5rem;
   margin-inline: calc(var(--gouttiere) * -1);
 }
 
@@ -460,10 +451,6 @@
     height: clamp(9.5rem, 18vw, 11rem);
   }
 
-  .chapitre-texte {
-    max-width: 34em;
-    font-size: 1.25rem;
-  }
 
   .chapitre-corps {
     --entre: clamp(1.25rem, 3vw, 2.5rem);
@@ -494,68 +481,66 @@
 }
 
 /*
- * Ordinateur : deux colonnes, comme le formulaire et sa lettre. À gauche,
- * la frise, qui part du bord de l'écran ; à droite, le dessin du thème, son
- * titre et son texte, qui restent en vue pendant qu'on fait défiler.
+ * Ordinateur : plus de texte à côté des images, donc plus de colonne à
+ * droite. En tête, une ligne : le dessin du thème, puis son numéro, son
+ * titre et le compte des pièces. Dessous, la frise prend toute la largeur
+ * de l'écran, d'un bord à l'autre.
  */
 @media (min-width: 1024px) {
   .chapitre {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     padding-top: clamp(2rem, 3vw, 2.75rem);
     padding-bottom: 0;
   }
 
-  /* Deux planches et le bord de la troisième ; jamais plus hautes que l'écran. */
-  .chapitre-corps {
-    --planche: min(calc((100cqi - var(--gouttiere) - 2 * var(--entre)) / 2.4), calc((100svh - var(--haut) - 12rem) * 0.75));
-    grid-column: 1 / span 8;
-    grid-row: 1;
-    min-width: 0;
-    margin: 0 0 0 calc(var(--gouttiere) * -1);
-    container-type: inline-size;
-  }
-
-  .chapitre-suite {
-    grid-column: 1 / span 8;
-    grid-row: 2;
-  }
-
   .chapitre-tete {
-    position: sticky;
-    top: calc(var(--haut) + 1.5rem);
-    grid-column: 9 / -1;
-    grid-row: 1 / span 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: clamp(1rem, 2.5vw, 3rem);
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+    align-items: center;
+    align-content: center;
   }
 
   .chapitre-embleme {
-    order: -1;
-    height: min(clamp(9rem, 12vw, 12.5rem), 24svh);
-    margin-bottom: 1.75rem;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    justify-self: start;
+    height: 6.5rem;
+  }
+
+  .chapitre-num,
+  .chapitre-titre,
+  .chapitre-compte {
+    grid-column: 2;
   }
 
   .chapitre-titre {
-    margin-top: 0.6rem;
-    font-size: clamp(2.75rem, 3.5vw, 3.75rem);
+    margin-top: 0.35rem;
+    font-size: clamp(2.75rem, 3.5vw, 3.5rem);
     line-height: 0.98;
   }
 
   .chapitre-compte {
-    margin-top: 0.85rem;
+    margin-top: 0.5rem;
   }
 
-  .chapitre-texte {
-    max-width: 26em;
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    font-size: 1.25rem;
-    line-height: 1.38;
+  /* Trois planches et le bord de la quatrième ; jamais plus hautes que l'écran. */
+  .chapitre-corps {
+    --planche: min(calc((100cqi - var(--gouttiere) - 3 * var(--entre)) / 3.35), calc((100svh - var(--haut) - 19rem) * 0.75));
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    margin: 2.25rem calc(var(--gouttiere) * -1) 0;
+    container-type: inline-size;
+  }
+
+  .chapitre-suite {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 44rem;
   }
 }
 
@@ -563,28 +548,47 @@
  * Ordinateur, écran assez haut (js/frise.js ajoute .est-frise) : la frise
  * défile d'elle-même vers la gauche pendant qu'on descend la page. Le
  * chapitre s'allonge d'autant qu'elle déborde (--course) ; sur cette
- * longueur, la frise et la colonne du titre restent collées, centrées dans
- * l'écran entier : l'en-tête se retire en descendant, rien ne bouge alors.
+ * longueur, la ligne du titre et la frise restent ensemble à l'écran : le
+ * titre collé en haut, la frise centrée dans la place qui reste.
  */
 @media (min-width: 1024px) {
   .chapitre.est-frise {
     --scene: 100svh;
+    --tete: calc(var(--haut) + 9.5rem);
     grid-template-rows: var(--scene) var(--course, 0px) auto;
   }
 
-  .est-frise > .chapitre-corps,
-  .est-frise > .chapitre-tete {
+  .est-frise > .chapitre-tete,
+  .est-frise > .chapitre-corps {
     position: sticky;
-    top: 0;
+    grid-column: 1;
     grid-row: 1 / span 2;
     align-self: start;
+  }
+
+  /*
+   * La ligne du titre a la hauteur de l'écran, comme la frise : les deux se
+   * décollent ensemble à la fin du chapitre, le titre ne reste pas seul sur
+   * les images. Elle laisse passer les clics vers la frise.
+   */
+  .est-frise > .chapitre-tete {
+    top: 0;
+    z-index: 1;
     height: var(--scene);
+    padding-top: calc(var(--haut) + 1.25rem);
+    align-content: start;
+    pointer-events: none;
   }
 
   .est-frise > .chapitre-corps {
+    top: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    height: var(--scene);
+    margin-top: 0;
+    padding-top: var(--tete);
+    padding-bottom: 1.5rem;
     overflow: clip;
   }
 
@@ -595,12 +599,9 @@
     will-change: transform;
   }
 
-  .est-frise > .chapitre-tete {
-    justify-content: center;
-  }
-
   .est-frise > .chapitre-suite {
     grid-row: 3;
   }
 }
+
 
