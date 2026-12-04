@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Rendez-vous — Maxime, tatoueur</title>
+  <title>Rendez-vous — Brightend, tatoueur</title>
   <meta name="description" content="Prendre rendez-vous avec Maxime, tatoueur en Suisse romande : ce qu'il faut écrire, le déroulement, l'acompte, les soins et les questions fréquentes." />
   <meta name="theme-color" content="#000000" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_CH" />
-  <meta property="og:site_name" content="Maxime, tatoueur" />
-  <meta property="og:title" content="Rendez-vous — Maxime, tatoueur" />
+  <meta property="og:site_name" content="Brightend, tatoueur" />
+  <meta property="og:title" content="Rendez-vous — Brightend, tatoueur" />
   <meta property="og:description" content="Le dessin choisi, l'emplacement, la taille." />
   <meta property="og:image" content="assets/img/partage.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,7 +27,7 @@
   <canvas class="fond" aria-hidden="true"></canvas>
 
   <header class="entete" data-entete>
-    <a class="entete-nom" href="index.html" aria-label="Maxime, accueil">Maxime</a>
+    <a class="entete-nom" href="index.html" aria-label="Brightend, accueil">Brightend</a>
     <p class="entete-milieu cap">Tatoueur — Suisse romande</p>
     <div class="entete-actions cap">
       <button class="bouton-son" type="button" data-musique aria-pressed="false" aria-label="Musique d'ambiance">Son <span class="son-icone" aria-hidden="true"><span></span><span></span><span></span></span></button>
@@ -37,7 +37,7 @@
   </header>
 
   <nav class="barre" aria-label="Navigation">
-    <a class="barre-nom" href="index.html" aria-label="Maxime, accueil">Maxime</a>
+    <a class="barre-nom" href="index.html" aria-label="Brightend, accueil">Brightend</a>
     <div class="barre-actions">
       <button class="barre-menu cap" type="button" data-ouvrir-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" commandfor="menu" command="show-modal">Menu <span class="barre-icone" aria-hidden="true"></span></button>
     </div>
@@ -46,7 +46,7 @@
   <dialog class="menu" id="menu" aria-label="Menu">
     <div class="menu-rideau" aria-hidden="true"></div>
     <div class="menu-tete">
-      <a class="menu-nom" href="index.html" aria-label="Maxime, accueil">Maxime</a>
+      <a class="menu-nom" href="index.html" aria-label="Brightend, accueil">Brightend</a>
       <button class="menu-fermer cap" type="button" data-fermer-menu commandfor="menu" command="close">Fermer <span class="menu-fermer-icone" aria-hidden="true"></span></button>
     </div>
     <nav class="menu-corps" aria-label="Chapitres">
@@ -68,7 +68,7 @@
       <img src="assets/img/em-dague.webp" alt="" loading="lazy" decoding="async" width="646" height="900" />
     </div>
     <div class="menu-barre">
-      <a class="barre-nom" href="index.html" aria-label="Maxime, accueil">Maxime</a>
+      <a class="barre-nom" href="index.html" aria-label="Brightend, accueil">Brightend</a>
       <button class="menu-barre-fermer cap" type="button" data-fermer-menu commandfor="menu" command="close">Fermer <span class="menu-fermer-icone" aria-hidden="true"></span></button>
     </div>
   </dialog>
@@ -202,13 +202,18 @@
 
     <section class="section contenu voile" id="studio" aria-labelledby="titre-studio">
       <div class="section-filet cap"><span>III</span><span>Le studio</span></div>
-      <div class="grille atelier">
-        <figure class="oeuvre" style="--c: 1 / span 3; --h: 2.5rem; --cd: 1 / span 4; --hd: 0" data-revele="image">
-          <div class="cadre cadre--arche" style="--r: 2 / 3"><img class="photo" src="assets/img/st-1.jpg" alt="Maxime, les bras croisés sur le dossier d'un fauteuil" loading="lazy" decoding="async" width="600" height="900" /></div>
+      <div class="atelier">
+        <div class="atelier-portraits">
+        <figure class="oeuvre atelier-portrait" data-revele="image">
+          <div class="cadre cadre--arche"><img class="photo" src="assets/img/st-1.jpg" alt="Maxime, les bras croisés sur le dossier d'un fauteuil" loading="lazy" decoding="async" width="600" height="900" /></div>
         </figure>
-        <div class="atelier-texte" style="--c: 1 / -1; --h: 2.5rem; --cd: 6 / -1; --hd: 0">
+        <figure class="oeuvre atelier-portrait atelier-portrait--second" data-revele="image">
+          <div class="cadre cadre--arche"><img class="photo" src="assets/img/st-2.jpg" alt="Maxime, la tête appuyée sur sa main" loading="lazy" decoding="async" width="600" height="900" /></div>
+        </figure>
+        </div>
+        <div class="atelier-texte">
           <h2 class="atelier-phrase" id="titre-studio" data-revele="mots">Un studio privé, calme et sans passage.</h2>
-          <p data-revele="texte">Maxime tatoue en Suisse romande, sur rendez-vous, en semaine. L'adresse exacte est communiquée à la confirmation du rendez-vous.</p>
+          <p data-revele="texte">Sur rendez-vous, en semaine, en Suisse romande. L'adresse exacte est donnée à la confirmation.</p>
         </div>
       </div>
     </section>
@@ -259,7 +264,7 @@
 
   <footer class="pied contenu voile">
     <div class="pied-bas cap">
-      <span>© 2026 Maxime, tatoueur · Photos&nbsp;: Nella Stücker</span>
+      <span>© 2026 Brightend, tatoueur · Photos&nbsp;: Nella Stücker</span>
       <span class="pied-liens"><a href="#" data-a-completer="whatsapp">WhatsApp</a><a href="#" data-a-completer="instagram">Instagram</a><a href="#" data-a-completer="e-mail">E-mail</a></span>
       <a class="lien-haut" href="#top">Haut de page <span class="fleche fleche--haut" aria-hidden="true">↑</span></a>
     </div>

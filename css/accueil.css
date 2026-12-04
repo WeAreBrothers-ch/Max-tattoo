@@ -287,16 +287,41 @@
   }
 }
 
-/* Studio : le portrait sous un plein cintre, les mots à côté (ou dessous), en grand. */
+/*
+ * Studio : deux portraits de Maxime sous un plein cintre, le second un peu
+ * plus bas, comme deux pages d'un même carnet ; les mots à côté sur
+ * ordinateur, dessous au téléphone.
+ */
+.atelier {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.atelier-portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.atelier-portrait .cadre {
+  aspect-ratio: 2 / 3;
+}
+
+.atelier-portrait--second {
+  margin-top: 3.5rem;
+}
+
 .atelier-texte {
   display: grid;
   gap: 1.25rem;
-  align-content: start;
+  align-content: center;
+  justify-items: start;
 }
 
 .atelier-phrase {
-  font-size: clamp(2rem, 8.6vw, 3.5rem);
-  line-height: 1.06;
+  font-size: clamp(2.25rem, 9.5vw, 3.5rem);
+  line-height: 1.04;
   letter-spacing: -0.015em;
   -webkit-hyphens: manual;
   hyphens: manual;
@@ -307,34 +332,67 @@
   max-width: 26em;
   font-size: 1.1875rem;
   line-height: 1.35;
+  color: var(--blanc-doux);
+}
+
+.atelier-texte .bouton {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .atelier-texte,
+  .atelier-texte p:has(.bouton),
+  .atelier-texte .bouton {
+    width: 100%;
+  }
+
+  .atelier-texte .bouton {
+    justify-content: space-between;
+  }
 }
 
 @media (min-width: 768px) {
+  .atelier-portraits {
+    max-width: 40rem;
+  }
+
   .atelier-texte {
     gap: 1.5rem;
   }
 
   .atelier-phrase {
-    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-size: clamp(2.75rem, 6vw, 4rem);
   }
 
   .atelier-texte p:not(.atelier-phrase) {
     font-size: 1.3125rem;
   }
-
-  /* Les mots se posent au pied du portrait, sur la même ligne que lui. */
-  .grille > .atelier-texte {
-    align-self: end;
-  }
 }
 
+/* Ordinateur : les deux portraits à gauche, les mots centrés à droite. */
 @media (min-width: 1024px) {
+  .atelier {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: center;
+  }
+
+  .atelier-portraits {
+    grid-column: 1 / span 6;
+    max-width: none;
+  }
+
+  .atelier-portrait--second {
+    margin-top: 5rem;
+  }
+
   .atelier-texte {
+    grid-column: 8 / -1;
     gap: 1.75rem;
   }
 
   .atelier-phrase {
-    font-size: clamp(2.75rem, 4.3vw, 4.75rem);
+    font-size: clamp(3rem, 4.5vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.02em;
   }
