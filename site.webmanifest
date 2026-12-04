@@ -3,7 +3,7 @@
   "short_name": "Brightend",
   "description": "Des dessins à l'encre noire, tatoués une seule fois.",
   "lang": "fr",
-  "start_url": "index.html",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#000000",
   "theme_color": "#000000",

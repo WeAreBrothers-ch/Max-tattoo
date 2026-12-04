@@ -15,6 +15,16 @@ import { initCarrousels } from "./carrousel.js";
 import { initFrises } from "./frise.js";
 
 /*
+ * Adresses sans « .html » : GitHub Pages sert « flashs » comme « flashs.html ».
+ * Arrivé par une ancienne adresse (flashs.html, index.html), la barre
+ * d'adresse montre la forme courte, sans recharger la page.
+ */
+if (/\.html$/.test(window.location.pathname) && !/\/404\.html$/.test(window.location.pathname)) {
+  const court = window.location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+  history.replaceState(history.state, "", court + window.location.search + window.location.hash);
+}
+
+/*
  * Une page ouverte depuis le menu s'ouvre en haut : le menu repasse par
  * l'historique avant de partir (js/couche.js), et certains navigateurs
  * rendaient alors la position de la page quittée.

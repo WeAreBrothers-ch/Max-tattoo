@@ -24,7 +24,7 @@ export function initProcessus() {
   const suivante = racine.querySelector("[data-scene-suiv]");
   const suivanteNom = racine.querySelector("[data-scene-suiv-nom]");
   const titres = etapes.map((etape) => etape.querySelector("h2")?.textContent?.trim() || "");
-  const RENDEZ_VOUS = "rendez-vous.html";
+  const RENDEZ_VOUS = "rendez-vous";
   const noms = etapes.map((etape) => etape.id);
   if (etapes.length === 0 || medias.length !== etapes.length) {
     return;
