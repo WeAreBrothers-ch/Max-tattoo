@@ -30,9 +30,12 @@
   white-space: nowrap;
 }
 
-/* Chaque lettre sort du flou en descendant à sa place, l'une après l'autre. */
+/* Chaque lettre apparaît en descendant à sa place, l'une après l'autre. */
 .ouverture-lettres > span {
   display: inline-block;
+  /* La boîte de chaque lettre descend jusqu'au bas du « g » : Safari rogne ce qui dépasse d'un calque animé. */
+  padding-bottom: 0.32em;
+  margin-bottom: -0.32em;
   animation: sortir-du-flou 1100ms ease-out both;
   animation-delay: calc(var(--n, 0) * 75ms + 200ms);
 }
@@ -40,19 +43,16 @@
 @keyframes sortir-du-flou {
   0% {
     opacity: 0;
-    filter: blur(0.12em);
     transform: translateY(-0.12em);
   }
 
   50% {
     opacity: 0.55;
-    filter: blur(0.05em);
     transform: translateY(0.03em);
   }
 
   100% {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 }
