@@ -288,8 +288,7 @@
 }
 
 /*
- * Studio : deux portraits de Maxime sous un plein cintre, le second un peu
- * plus bas, comme deux pages d'un même carnet ; les mots à côté sur
+ * Studio : un portrait de Maxime sous un plein cintre ; les mots à côté sur
  * ordinateur, dessous au téléphone.
  */
 .atelier {
@@ -298,18 +297,19 @@
 }
 
 .atelier-portraits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-  align-items: start;
+  width: 72%;
 }
 
 .atelier-portrait .cadre {
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 5;
 }
 
-.atelier-portrait--second {
-  margin-top: 3.5rem;
+/* Le cadre est un peu plus étroit que la photo : la bande sombre du bord droit reste dehors. */
+.atelier-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadrage, 50% 50%);
 }
 
 .atelier-texte {
@@ -353,7 +353,7 @@
 
 @media (min-width: 768px) {
   .atelier-portraits {
-    max-width: 40rem;
+    width: min(50%, 24rem);
   }
 
   .atelier-texte {
@@ -369,7 +369,7 @@
   }
 }
 
-/* Ordinateur : les deux portraits à gauche, les mots centrés à droite. */
+/* Ordinateur : le portrait à gauche, les mots centrés à droite. */
 @media (min-width: 1024px) {
   .atelier {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -378,16 +378,12 @@
   }
 
   .atelier-portraits {
-    grid-column: 1 / span 6;
-    max-width: none;
-  }
-
-  .atelier-portrait--second {
-    margin-top: 5rem;
+    grid-column: 1 / span 4;
+    width: auto;
   }
 
   .atelier-texte {
-    grid-column: 8 / -1;
+    grid-column: 6 / -1;
     gap: 1.75rem;
   }
 
