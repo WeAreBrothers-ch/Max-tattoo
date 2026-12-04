@@ -508,7 +508,7 @@
     grid-column: 1;
     grid-row: 1 / span 3;
     justify-self: start;
-    height: 6.5rem;
+    height: clamp(8.5rem, 11vw, 11rem);
   }
 
   .chapitre-num,
@@ -519,8 +519,8 @@
 
   .chapitre-titre {
     margin-top: 0.35rem;
-    font-size: clamp(2.75rem, 3.5vw, 3.5rem);
-    line-height: 0.98;
+    font-size: clamp(4.5rem, 7.5vw, 8rem);
+    line-height: 0.95;
   }
 
   .chapitre-compte {
@@ -529,7 +529,7 @@
 
   /* Trois planches et le bord de la quatrième ; jamais plus hautes que l'écran. */
   .chapitre-corps {
-    --planche: min(calc((100cqi - var(--gouttiere) - 3 * var(--entre)) / 3.35), calc((100svh - var(--haut) - 19rem) * 0.75));
+    --planche: min(calc((100cqi - var(--gouttiere) - 3 * var(--entre)) / 3.35), calc((100svh - var(--haut) - 25rem) * 0.75));
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
@@ -554,7 +554,7 @@
 @media (min-width: 1024px) {
   .chapitre.est-frise {
     --scene: 100svh;
-    --tete: calc(var(--haut) + 9.5rem);
+    --tete: calc(var(--haut) + 15rem);
     grid-template-rows: var(--scene) var(--course, 0px) auto;
   }
 
