@@ -599,7 +599,22 @@
     will-change: transform;
   }
 
+  /*
+   * Une boîte collée reste bornée par tout le chapitre, pas par ses rangées :
+   * en fin de course, le bas (vide) de la frise passe sur les boutons. Elle
+   * laisse donc passer les clics, et les boutons restent au-dessus.
+   */
+  .est-frise > .chapitre-corps {
+    pointer-events: none;
+  }
+
+  .est-frise .chapitre-piste {
+    pointer-events: auto;
+  }
+
   .est-frise > .chapitre-suite {
+    position: relative;
+    z-index: 2;
     grid-row: 3;
   }
 }

@@ -122,12 +122,12 @@ export function initProcessus() {
 
   precedente?.addEventListener("click", (event) => {
     event.preventDefault();
-    montrer(courant - 1);
+    montrer(courant - 1, { remonter: true });
   });
   suivante?.addEventListener("click", (event) => {
     if (courant < etapes.length - 1) {
       event.preventDefault();
-      montrer(courant + 1);
+      montrer(courant + 1, { remonter: true });
     }
   });
 
