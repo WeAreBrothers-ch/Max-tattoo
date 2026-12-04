@@ -20,7 +20,7 @@
 }
 
 .champ label,
-.champ legend {
+.champ-legende {
   font-family: var(--font-capitales);
   font-size: 1rem;
   letter-spacing: 0.08em;
@@ -30,7 +30,7 @@
 
 /* Le nom du champ s'éclaire pendant qu'on l'écrit. */
 .champ:focus-within > label,
-.champ:focus-within > legend {
+.champ:focus-within > .champ-legende {
   color: var(--blanc);
 }
 
@@ -127,7 +127,7 @@
   border: 0;
 }
 
-.champ-jours legend {
+.champ-jours .champ-legende {
   margin-bottom: 0.35rem;
   padding: 0;
 }
@@ -356,7 +356,7 @@
   }
 
   /* Le nom des jours dans la case, pas posé sur son bord. */
-  .formulaire .champ-jours legend {
+  .formulaire .champ-jours .champ-legende {
     float: left;
     width: 100%;
     margin-bottom: 0;

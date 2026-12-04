@@ -153,8 +153,8 @@
             <input class="champ-libre" name="taille_libre" type="text" placeholder="Ex. : 15 cm de haut" aria-label="Préciser la taille" autocomplete="off" hidden />
           </div>
         </div>
-        <fieldset class="champ champ-jours">
-          <legend>Disponibilités en semaine</legend>
+        <div class="champ champ-jours" role="group" aria-labelledby="legende-jours">
+          <span class="champ-legende" id="legende-jours">Disponibilités en semaine</span>
           <span class="jours">
             <label class="jour"><input type="checkbox" name="jours" value="lundi" /><span>lun.</span></label>
             <label class="jour"><input type="checkbox" name="jours" value="mardi" /><span>mar.</span></label>
@@ -162,7 +162,7 @@
             <label class="jour"><input type="checkbox" name="jours" value="jeudi" /><span>jeu.</span></label>
             <label class="jour"><input type="checkbox" name="jours" value="vendredi" /><span>ven.</span></label>
           </span>
-        </fieldset>
+        </div>
         <div class="champ">
           <label for="mot">Message <span class="champ-facultatif">facultatif</span></label>
           <textarea id="mot" name="mot" rows="3" placeholder="Premier tatouage, peau sensible, recouvrement…"></textarea>
