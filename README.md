@@ -6,7 +6,7 @@ Site de Maxime, tatoueur en Suisse romande. Pages statiques, sans framework ni �
 
 | Fichier | Contenu |
 | --- | --- |
-| `index.html` | Accueil : le nom « Brightend » qui sort du flou sur le fond animé, manifeste, quatre pièces portées, les flashs de la saison, du carnet à la peau en quatre temps, le studio |
+| `index.html` | Accueil : le nom « Brightend » qui sort du flou sur le fond animé, manifeste, quatre pièces portées, du carnet à la peau en quatre temps, le studio |
 | `flashs.html` | Onglets « Disponibles » (chaque dessin en grand avec ses mesures, ordre tiré au sort) et « Déjà tatoués » (le dessin se retourne sur la peau), réserver (plus de saisons passées) |
 | `tatouages.html` | Quatre dessins de Maxime, posés sans cadre sur la gravure ; on en choisit un et seul ce thème s'affiche : croquis et peau, films, autres pièces, visionneuse plein écran |
 | `processus.html` | Le chemin d'un seul dessin : un cadre montre les quatre temps (carnet, encre, séance, après) et, pour chacun, des films, des croquis |
